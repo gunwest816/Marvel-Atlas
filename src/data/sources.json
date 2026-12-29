@@ -1,0 +1,314 @@
+{
+  "comics": {
+    "title": "Мультивселенная в комиксах · сводный указатель номеров",
+    "url": "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Comics)"
+  },
+  "films": {
+    "title": "Миры киновселенной · справочная таблица и примечания",
+    "url": "https://en.wikipedia.org/wiki/Multiverse_(Marvel_Cinematic_Universe)"
+  },
+  "ids": {
+    "title": "Disney · материалы к документальному сериалу «Marvel 616»",
+    "url": "https://lumiere-a.akamaihd.net/v1/documents/s_616_press_notes_10_f7b091f2.pdf"
+  },
+  "spider": {
+    "title": "Marvel · хронология «Паучьих миров»",
+    "url": "https://share.marvel.com/comics/discover/1020/spider-verse-the-complete-event"
+  },
+  "wars": {
+    "title": "Marvel · путеводитель по «Тайным войнам»",
+    "url": "https://share.marvel.com/comics/discover/508/secret-wars"
+  },
+  "ff": {
+    "title": "Marvel · главные истории Фантастической четвёрки",
+    "url": "https://share.marvel.com/comics/discover/27/fantastic-four-must-reads"
+  },
+  "x": {
+    "title": "Marvel · параллельные линии Людей Икс",
+    "url": "https://share.marvel.com/comics/discover/2519/the-x-mens-major-alternate-timelines"
+  },
+  "home": {
+    "title": "Sony · «Человек-паук. Нет пути домой»",
+    "url": "https://www.sonypictures.com/movies/spidermannowayhome"
+  },
+  "multi": {
+    "title": "Disney · «Доктор Стрэндж в мультивселенной безумия»",
+    "url": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness"
+  },
+  "web": {
+    "title": "Sony · «Паутина вселенных»",
+    "url": "https://www.sonypictures.com/movies/spidermanacrossthespiderverse"
+  },
+  "webids": {
+    "title": "GamesRadar+ · номера миров в «Паутине вселенных»",
+    "url": "https://www.gamesradar.com/spider-man-across-the-spider-verse-alternate-worlds/"
+  },
+  "what": {
+    "title": "TVmaze · эпизоды «Что, если…?»",
+    "url": "https://www.tvmaze.com/shows/41750/what-if/episodeguide"
+  },
+  "whatids": {
+    "title": "Near Complete Set · неофициальный указатель ветвей",
+    "url": "https://nearcompleteset.com/what-if-animated-universes/"
+  },
+  "sym": {
+    "title": "Sony · «Веном»",
+    "url": "https://www.sonypictures.com/movies/venom"
+  },
+  "alive": {
+    "title": "Disney · происхождение мультсериала «Зомби Marvel»",
+    "url": "https://thewaltdisneycompany.com/news/marvel-zombies-disney-plus/"
+  },
+  "movie": {
+    "title": "Disney · «Мстители. Финал»",
+    "url": "https://movies.disney.com/avengers-endgame/"
+  },
+  "real": {
+    "title": "20th Century Studios · «Люди Икс»",
+    "url": "https://www.20thcenturystudios.com/movies/x-men"
+  },
+  "fox": {
+    "title": "Disney · о «Дэдпуле и Росомахе»",
+    "url": "https://thewaltdisneycompany.com/news/deadpool-and-wolverine-kevin-feige/"
+  },
+  "tv": {
+    "title": "Disney · сериал «Люди Икс» 1992 года",
+    "url": "https://shows.disney.com/x-men"
+  },
+  "x97": {
+    "title": "Disney · авторы о продолжении «Люди Икс ’97»",
+    "url": "https://thewaltdisneycompany.com/news/x-men-97-executive-producer-disney-plus/"
+  },
+  "fffox": {
+    "title": "20th Century Studios · «Вторжение Серебряного Сёрфера»",
+    "url": "https://family.20thcenturystudios.com/movies/fantastic-four-rise-of-the-silver-surfer"
+  },
+  "fwalk": {
+    "title": "Disney · «Фантастическая четвёрка. Первые шаги»",
+    "url": "https://movies.disney.com/the-fantastic-four-first-steps"
+  },
+  "raimi": {
+    "title": "Sony · «Человек-паук» 2002 года",
+    "url": "https://www.sonypictures.com/movies/spiderman"
+  },
+  "webb": {
+    "title": "Sony · «Новый Человек-паук»",
+    "url": "https://www.sonypictures.com/movies/theamazingspiderman"
+  },
+  "spv": {
+    "title": "Sony · «Через вселенные»",
+    "url": "https://www.sonypictures.com/movies/spidermanintothespiderverse"
+  },
+  "game": {
+    "title": "PlayStation · «Человек-паук 2»",
+    "url": "https://store.playstation.com/ru-ua/product/EP9000-PPSA08338_00-MARVELSPIDERMAN2"
+  },
+  "lego": {
+    "title": "LEGO · сюжет и персонажи игры",
+    "url": "https://www.lego.com/en-us/themes/marvel/games/super-heroes"
+  },
+  "tvspider": {
+    "title": "Sony · «Грандиозный Человек-паук»",
+    "url": "https://www.sonypictures.com/tv/thespectacularspidermanseason1"
+  },
+  "future": {
+    "title": "Marvel · новый мир Ultimate, второй год",
+    "url": "https://share.marvel.com/comics/discover/2480/the-new-ultimate-universe-year-2"
+  },
+  "sp": {
+    "title": "Marvel · путеводитель по Человеку-пауку",
+    "url": "https://share.marvel.com/comics/discover/109/amazing-spider-man-must-reads"
+  },
+  "first": {
+    "title": "Marvel · с чего начать чтение о Пауке",
+    "url": "https://share.marvel.com/comics/discover/1130/start-here-spider-man"
+  },
+  "orig": {
+    "title": "Dexerto · история первой Ultimate-вселенной",
+    "url": "https://www.dexerto.com/comics/ultimate-marvel-comics-explained-what-happened-to-the-original-earth-1610-2477949/"
+  },
+  "new": {
+    "title": "SuperHeroHype · как устроен мир Творца",
+    "url": "https://www.superherohype.com/features/553600-marvel-comics-new-ultimate-universe-explained"
+  },
+  "zom": {
+    "title": "GamesRadar+ · история комиксов о зомби",
+    "url": "https://www.gamesradar.com/marvel-zombies-history/"
+  },
+  "gwen": {
+    "title": "Marvel · Гвен Стейси с Земли-65",
+    "url": "https://share.marvel.com/comics/discover/1029/ghost-spider"
+  },
+  "mig": {
+    "title": "Человек-паук 2099 · история публикаций и сюжет",
+    "url": "https://en.wikipedia.org/wiki/Spider-Man_2099"
+  },
+  "noir": {
+    "title": "Marvel Directory · мир Нуара",
+    "url": "https://www.marveldirectory.com/reality.php?slug=reality-90214"
+  },
+  "past": {
+    "title": "Marvel · серии о 1602 годе",
+    "url": "https://share.marvel.com/comics/discover/297/marvel-1602"
+  },
+  "age": {
+    "title": "Marvel Directory · история мира Апокалипсиса",
+    "url": "https://www.marveldirectory.com/reality.php?slug=reality-295"
+  },
+  "house": {
+    "title": "Marvel · истории Магнето и «День М»",
+    "url": "https://share.marvel.com/comics/discover/1038/magneto"
+  },
+  "old": {
+    "title": "Marvel · «Старик Логан»",
+    "url": "https://share.marvel.com/comics/discover/589/old-man-logan"
+  },
+  "mc": {
+    "title": "Marvel Directory · поколение MC2",
+    "url": "https://www.marveldirectory.com/reality.php?slug=reality-982"
+  },
+  "ham": {
+    "title": "Свин-паук · история персонажа и изданий",
+    "url": "https://en.wikipedia.org/wiki/Spider-Ham"
+  },
+  "days": {
+    "title": "Дни минувшего будущего · сюжет и издания",
+    "url": "https://en.wikipedia.org/wiki/Days_of_Future_Past"
+  },
+  "earthx": {
+    "title": "«Земля Икс» · сюжет и история издания",
+    "url": "https://en.wikipedia.org/wiki/Earth_X"
+  },
+  "squad": {
+    "title": "Universo Marvel · первый выпуск «Высшей эскадрильи»",
+    "url": "https://fichas.universomarvel.com/usa/squadsup101.html"
+  },
+  "prowler": {
+    "title": "GamesRadar+ · разбор финала «Паутины вселенных»",
+    "url": "https://www.gamesradar.com/spider-man-across-the-spider-verse-ending-explained/"
+  },
+  "strange": {
+    "title": "Laughing Place · разбор эпизода о Стрэндже",
+    "url": "https://www.laughingplace.com/w/articles/2021/09/01/recap-what-if-episode-4/"
+  },
+  "fog": {
+    "title": "«Грандиозный Человек-паук» · сюжет двух сезонов",
+    "url": "https://en.wikipedia.org/wiki/The_Spectacular_Spider-Man_%28TV_series%29"
+  },
+  "logan": {
+    "title": "«Старик Логан» · варианты и публикации",
+    "url": "https://en.wikipedia.org/wiki/Old_Man_Logan"
+  },
+  "gamecom": {
+    "title": "PlayStation · об игровой версии Питера и её создателях",
+    "url": "https://blog.playstation.com/?p=207087"
+  },
+  "carter": {
+    "title": "JustWatch · обозначения миров в кино",
+    "url": "https://guides.justwatch.com/us/avengers-endgame-encore-every-earth-destroyed"
+  },
+  "tails": {
+    "title": "Los Angeles Times · Паучьи миры и Свин-паук",
+    "url": "https://www.latimes.com/projects/la-et-hc-spider-verse-spidey-characters/"
+  },
+  "squadron": {
+    "title": "Высшая эскадрилья · история и состав",
+    "url": "https://en.wikipedia.org/wiki/Squadron_Supreme"
+  },
+  "warren": {
+    "title": "«Руины» · подробное изложение двух выпусков",
+    "url": "https://en.wikipedia.org/wiki/Ruins_%28comics%29"
+  },
+  "pastplot": {
+    "title": "«Марвел 1602» · действующие лица и хроника",
+    "url": "https://en.wikipedia.org/wiki/Marvel_1602"
+  },
+  "aoa": {
+    "title": "«Эра Апокалипсиса» · история кроссовера",
+    "url": "https://en.wikipedia.org/wiki/Age_of_Apocalypse"
+  },
+  "houseplot": {
+    "title": "«День М» · хронология и выпуски",
+    "url": "https://en.wikipedia.org/wiki/House_of_M"
+  },
+  "z1": {
+    "title": "«Что, если… Зомби?!» · сюжет эпизода",
+    "url": "https://en.wikipedia.org/wiki/What_If..._Zombies%3F%21"
+  },
+  "s2": {
+    "title": "«Что, если…?» · события второго сезона",
+    "url": "https://en.wikipedia.org/wiki/What_If...%3F_season_2"
+  },
+  "may": {
+    "title": "Девушка-паук · происхождение и серии",
+    "url": "https://en.wikipedia.org/wiki/Spider-Girl"
+  },
+  "last": {
+    "title": "Sony · «Веном. Последний танец»",
+    "url": "https://www.sonypictures.com/movies/venomthelastdance"
+  },
+  "carn": {
+    "title": "Sony · «Веном 2»",
+    "url": "https://www.sonypictures.com/movies/venomlettherebecarnage"
+  },
+  "duck": {
+    "title": "BW Media Spotlight · первый выпуск «Свин-паука» 1985 года",
+    "url": "https://bwspotlight.com/2017/05/05/yesterdays-comic-peter-porker-the-spectacular-spider-ham-1/"
+  },
+  "early2099": {
+    "title": "Порядок чтения · превью Человека-паука 2099",
+    "url": "https://www.howtolovecomics.com/2023/05/31/spider-man-2099-miguel-ohara-reading-order/"
+  },
+  "shield": {
+    "title": "Marvel · Щ.И.Т. и ГИДРА",
+    "url": "https://share.marvel.com/comics/discover/1689/shield-vs-hydra"
+  },
+  "goblin": {
+    "title": "Marvel · Зелёный гоблин и семья Паркеров",
+    "url": "https://share.marvel.com/comics/discover/984/green-goblin"
+  },
+  "avd": {
+    "title": "Marvel · Распад Мстителей",
+    "url": "https://share.marvel.com/comics/discover/2470/avengers-disassembled"
+  },
+  "villains": {
+    "title": "Marvel · противники и будущие Мстители",
+    "url": "https://share.marvel.com/comics/discover/185/the-best-of-the-worst-marvel-villains"
+  },
+  "marv": {
+    "title": "Marvel · Капитан Марвел",
+    "url": "https://share.marvel.com/comics/discover/277/carol-danvers-captain-marvel"
+  },
+  "defend": {
+    "title": "D23 Disney · сериал «Защитники»",
+    "url": "https://d23.com/a-to-z/marvels-defenders-television/"
+  },
+  "ultron": {
+    "title": "Disney · «Мстители. Эра Альтрона»",
+    "url": "https://movies.disney.com/marvels-avengers-age-of-ultron"
+  },
+  "guardians": {
+    "title": "Disney · «Стражи Галактики. Часть 2»",
+    "url": "https://movies.disney.com/guardians-of-the-galaxy-vol-2"
+  },
+  "cap4": {
+    "title": "Disney · новый Капитан Америка",
+    "url": "https://thewaltdisneycompany.com/news/captain-america-brave-new-world-producer-interview/"
+  },
+  "ants": {
+    "title": "Disney · «Человек-муравей и Оса. Квантомания»",
+    "url": "https://movies.disney.com/ant-man-and-the-wasp-quantumania"
+  },
+  "tb": {
+    "title": "Disney · режиссёр о героях «Громовержцев»",
+    "url": "https://thewaltdisneycompany.com/news/marvel-studios-thunderbolts-director-jake-schreier/"
+  },
+  "blp": {
+    "title": "Disney · «Чёрная пантера»",
+    "url": "https://movies.disney.com/black-panther"
+  },
+  "insomniac": {
+    "title": "PlayStation · история Питера и Майлза",
+    "url": "https://www.playstation.com/en-us/games/marvels-spider-man-2/"
+  }
+}

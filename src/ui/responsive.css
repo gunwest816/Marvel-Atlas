@@ -1,0 +1,1069 @@
+@media (min-width: 1750px) {
+  .header,
+  .foot {
+    height: 55px;
+  }
+  .find-bar {
+    height: 50px;
+  }
+  .finder {
+    top: 2px;
+  }
+  .find-input input,
+  .filter-toggle,
+  .dock button,
+  .help {
+    font-size: 15px;
+  }
+  .dock button {
+    height: 49px;
+  }
+  .progress small,
+  .scale-meter > span {
+    font-size: 11px;
+  }
+  .pin-label b {
+    font-size: 16px;
+  }
+  .pin-label span {
+    font-size: 14px;
+  }
+  .prime .pin-label b {
+    font-size: 19px;
+  }
+  .guide-content p,
+  .cast-link,
+  .facts {
+    font-size: 16px;
+  }
+  .facts dt,
+  .tag,
+  .guide-tabs button {
+    font-size: 14px;
+  }
+  .guide-content h3 {
+    font-size: 17px;
+  }
+  .zoom-tools .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 1180px) {
+  :root {
+    --side: 26px;
+    --panel-gap: 22px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand svg {
+    width: 81px;
+  }
+  .brand > span {
+    font-size: 18px;
+    letter-spacing: 0.136em;
+  }
+  .finder {
+    width: 383px;
+  }
+  .find-input input {
+    font-size: 13px;
+  }
+  .filter-toggle {
+    padding-inline: 13px;
+  }
+  .dock button {
+    gap: 8px;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .scale-meter {
+    gap: 7px;
+  }
+  .foot-tools {
+    gap: 12px;
+  }
+  .page-tools {
+    gap: 12px;
+  }
+  .pin-label,
+  .pin-label small {
+    font-size: 12px;
+  }
+  .pin-label b {
+    font-size: 13px;
+  }
+  .prime .pin-label b {
+    font-size: 16px;
+  }
+  .guide-tabs {
+    margin-top: 15px;
+    gap: 2px;
+  }
+  .guide-tabs button {
+    padding: 7px;
+  }
+  .guide-content .lead {
+    font-size: 14px;
+  }
+  .focus-footer {
+    gap: 6px;
+  }
+  .back-button {
+    padding: 9px 11px;
+    font-size: 12.5px;
+  }
+  .back-button kbd {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --side: 22px;
+    --bar: 22px;
+    --sheet: max(350px, 46vw);
+    --panel-gap: 18px;
+  }
+  .brand svg {
+    width: 75px;
+  }
+  .brand > span {
+    font-size: 16px;
+  }
+  .finder {
+    width: 343px;
+    left: 53%;
+  }
+  .find-input {
+    padding-right: 8px;
+  }
+  .find-input kbd {
+    display: none;
+  }
+  .open-query {
+    width: 38px;
+  }
+  .filter-toggle {
+    padding-inline: 10px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+  .progress {
+    gap: 5px;
+  }
+  .progress small {
+    display: none;
+  }
+  .progress strong,
+  .progress strong span {
+    font-size: 12px;
+  }
+  .explorer-btn svg {
+    width: 35px;
+  }
+  .page-tools {
+    gap: 6px;
+  }
+  .page-tools .divider {
+    margin-left: 4px;
+  }
+  .scale-meter svg,
+  .help span {
+    display: none;
+  }
+  .foot-tools {
+    gap: 10px;
+  }
+  .help {
+    padding: 7px;
+  }
+  .dock button {
+    padding-inline: 13px;
+  }
+  .dock {
+    padding: 4px;
+  }
+  .guide-tabs button {
+    font-size: 12px;
+  }
+  .sheet-top h1 {
+    margin: 10px 0 7px;
+    font-size: 34px;
+  }
+  .imp-info {
+    font-size: 14px;
+  }
+  .guide-content {
+    padding-top: 14px;
+  }
+  .guide-content p {
+    font-size: 13.5px;
+  }
+  .facts {
+    font-size: 12.5px;
+    gap: 11px;
+  }
+  .facts dt {
+    font-size: 12px;
+  }
+  .pin-label b {
+    font-size: 12.5px;
+  }
+  .pin-label span {
+    font-size: 11.5px;
+  }
+  .pin-label {
+    line-height: 1.22;
+  }
+  .compare-row {
+    font-size: 13px;
+    grid-template-columns: 1fr 110px 1fr;
+    gap: 13px;
+    padding: 15px 8px;
+  }
+  .compare-row h3 {
+    font-size: 12px;
+  }
+  .comparison .pair-world {
+    width: min(93%, 340px);
+  }
+  .focus-footer .expand span {
+    display: none;
+  }
+}
+@media (max-width: 844px) {
+  :root {
+    --side: 18px;
+  }
+  .brand svg {
+    width: 66px;
+  }
+  .brand > span {
+    font-size: 15.5px;
+    letter-spacing: 0.122em;
+  }
+  .finder {
+    width: 318px;
+  }
+  .filter-toggle span {
+    display: none;
+  }
+  .filter-toggle {
+    min-width: 45px;
+  }
+  .filter-box .scroll {
+    padding-inline: 13px;
+  }
+  .filter-options button {
+    font-size: 12px;
+  }
+  .dock button {
+    font-size: 12px;
+    gap: 6px;
+    padding-inline: 11px;
+  }
+  .dock button svg {
+    width: 17px;
+  }
+  .scale-meter > span {
+    font-size: 9px;
+  }
+  .mode-detail:not(.immersive) .page-tools {
+    margin-right: var(--sheet);
+  }
+  .sheet-top .icon-btn {
+    width: 32px;
+  }
+  .sheet-top {
+    padding-top: 6px;
+  }
+  .guide-tabs button {
+    padding: 6px;
+  }
+}
+@media (max-width: 739px) and (max-aspect-ratio: 20/19) {
+  :root {
+    --side: max(15px, env(safe-area-inset-left));
+    --bar: max(14px, env(safe-area-inset-top));
+    --panel-gap: 18px;
+    --sheet: 100%;
+  }
+  .header {
+    height: 38px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand svg {
+    width: 64px;
+  }
+  .brand > span {
+    font-size: 15px;
+    letter-spacing: 0.122em;
+  }
+  .home-brand {
+    height: 36px;
+  }
+  .page-tools {
+    gap: 2px;
+  }
+  .page-tools .icon-btn {
+    width: 34px;
+  }
+  .page-tools .icon-btn svg {
+    width: 18px;
+  }
+  .page-tools .divider {
+    height: 18px;
+    margin: 0 4px 0 7px;
+  }
+  .progress {
+    gap: 2px;
+  }
+  .progress strong,
+  .progress strong span {
+    font-size: 11px;
+  }
+  .explorer-btn svg {
+    width: 31px;
+  }
+  .finder {
+    top: 48px;
+    left: 0;
+    transform: none;
+    width: 100%;
+  }
+  .find-bar {
+    height: 44px;
+    border-radius: 7px;
+    background: #091424ba;
+  }
+  .find-input {
+    padding-right: 5px;
+  }
+  .find-input input {
+    font-size: 14px;
+  }
+  .find-input input:focus {
+    font-size: 16px;
+  }
+  .find-input input::placeholder {
+    font-size: 14px;
+  }
+  .open-query {
+    width: 40px;
+  }
+  .open-query svg {
+    width: 17px;
+  }
+  .filter-toggle {
+    padding-inline: 12px;
+  }
+  .filter-toggle span {
+    display: inline;
+    font-size: 12px;
+  }
+  .finder.showing .filter-toggle span {
+    display: none;
+  }
+  .finder.showing .close-find {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 100%;
+  }
+  .query-box .results {
+    max-height: min(53dvh, 445px);
+  }
+  .filter-box .scroll {
+    padding-inline: 14px;
+    max-height: calc(100dvh - 211px);
+  }
+  .filter-options button {
+    min-height: 32px;
+  }
+  .active-query {
+    top: calc(var(--bar) + 96px);
+    max-width: calc(100% - var(--side) * 2);
+  }
+  .mode-map .finder {
+    position: absolute;
+    top: 47px;
+    width: 100%;
+  }
+  .map-head {
+    top: calc(var(--bar) + 96px);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    gap: 9px;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .mode-variants .map-head {
+    top: calc(var(--bar) + 50px);
+  }
+  .map-head b svg {
+    display: none;
+  }
+  .map-head b {
+    white-space: normal;
+    line-height: 1.3;
+    max-width: 150px;
+  }
+  .map-head select {
+    min-width: 0;
+    width: 96px;
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+  .map-head .text-btn {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .route-board {
+    top: calc(var(--bar) + 148px);
+    max-height: calc(100dvh - 254px);
+  }
+  .mode-variants .route-board {
+    top: calc(var(--bar) + 107px);
+    max-height: calc(100dvh - 210px);
+  }
+  .pin-label b,
+  .prime .pin-label b {
+    font-size: 11.5px;
+  }
+  .pin-label span,
+  .prime .pin-label span {
+    font-size: 10.5px;
+    line-height: 1.17;
+    margin-top: 2px;
+  }
+  .pin.prime .pin-label b {
+    font-size: 13px;
+  }
+  .pointer-line circle:last-child {
+    r: 1.9px;
+  }
+  .hot .pin-label span,
+  .pin-label small {
+    font-size: 12px;
+  }
+  .zoom-tools {
+    right: 12px;
+    gap: 6px;
+    top: 47%;
+  }
+  .zoom-tools .icon-btn {
+    width: 29px;
+    height: 30px;
+  }
+  .zoom-tools > div {
+    padding: 1px;
+  }
+  .zoom-tools .icon-btn svg {
+    width: 16px;
+  }
+  .foot {
+    display: flex;
+    align-items: center;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    height: 61px;
+    left: 12px;
+    right: 12px;
+  }
+  .dock {
+    width: 100%;
+    padding: 3px;
+    gap: 0;
+    justify-content: stretch;
+    max-width: 494px;
+  }
+  .dock button {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    height: 53px;
+    line-height: 1.15;
+    font-size: 10.5px;
+    font-weight: 460;
+    padding: 0 2px;
+    gap: 6px;
+  }
+  .dock button:nth-child(5) {
+    margin-left: 0;
+  }
+  .dock button:nth-child(5):before {
+    display: none;
+  }
+  .dock button svg {
+    width: 19px;
+  }
+  .dock button[aria-pressed='true']:after {
+    bottom: -4px;
+  }
+  .foot-tools,
+  .scale-meter {
+    position: absolute;
+    bottom: 65px;
+    gap: 7px;
+  }
+  .foot-tools {
+    right: 1px;
+  }
+  .scale-meter {
+    left: 7px;
+    height: 35px;
+  }
+  .scale-meter b {
+    font-size: 11.5px;
+  }
+  .scale-meter > span {
+    font-size: 8.5px;
+  }
+  .mode-detail:not(.immersive) .page-tools {
+    margin-right: 0;
+  }
+  .mode-detail .focus-footer {
+    top: calc(44% - 44px);
+    left: var(--side);
+    right: var(--side);
+    bottom: auto;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .mode-detail.immersive .focus-footer {
+    top: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .back-button {
+    border-color: #92b1dc52;
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 12px;
+    pointer-events: auto;
+  }
+  .mode-detail:not(.immersive) .back-button span {
+    display: none;
+  }
+  .back-button.expand {
+    min-width: 37px;
+  }
+  .sheet {
+    top: 44%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 14px 14px 0 0;
+    animation: content-in 0.32s 0.7s ease both;
+    border-width: 1px 0 0;
+    background: linear-gradient(154deg, #0e1a2afb, #050c17fa);
+  }
+  .sheet {
+    transition: top 0.35s cubic-bezier(0.36, 0.02, 0.45, 1);
+  }
+  .sheet:before {
+    display: none;
+  }
+  .sheet-handle {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 0;
+    left: calc(50% - 35px);
+    width: 70px;
+    height: 23px;
+    touch-action: none;
+    cursor: ns-resize;
+    z-index: 3;
+  }
+  .sheet-handle span {
+    display: block;
+    width: 35px;
+    height: 3px;
+    border-radius: 3px;
+    background: #91a4bc85;
+    transform: translateY(-3px);
+  }
+  .sheet-handle:active span,
+  .sheet-handle[aria-pressed='true'] span {
+    background: var(--blue);
+  }
+  .mode-detail.reading .sheet {
+    top: 30%;
+  }
+  .mode-detail:not(.immersive) .focus-footer {
+    transition: top 0.35s cubic-bezier(0.36, 0.02, 0.45, 1);
+  }
+  .mode-detail.reading:not(.immersive) .focus-footer {
+    top: calc(30% - 44px);
+  }
+  .failed .sheet-handle {
+    display: none;
+  }
+  .sheet-top {
+    padding-top: 14px;
+  }
+  .sheet-top .icon-group {
+    gap: 6px;
+    margin-right: -5px;
+  }
+  .sheet-top .split-line {
+    min-height: 31px;
+  }
+  .sheet-top .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .sheet-top h1 {
+    font-size: 31px;
+    display: inline;
+    line-height: 1.17;
+  }
+  .sheet-top .official {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-left: 10px;
+    vertical-align: 3px;
+  }
+  .guide-tabs {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 1px 0;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .guide-tabs button {
+    font-size: 12.5px;
+    padding: 6px 8px;
+  }
+  .guide-tabs button:last-child {
+    grid-column: span 2;
+  }
+  .guide-content {
+    padding-top: 14px;
+    padding-bottom: max(36px, env(safe-area-inset-bottom));
+  }
+  .guide-content section {
+    margin: 17px 0;
+  }
+  .mode-detail.immersive .back-button.expand span {
+    display: inline;
+  }
+  .compare-title {
+    top: var(--bar);
+    right: var(--side);
+    font-size: 12px;
+    padding: 1px 2px 1px 8px;
+    gap: 4px;
+  }
+  .compare-title .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  .compare-title .icon-btn svg {
+    width: 15px;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr) 37px minmax(0, 1fr);
+    padding: 0 9px;
+    top: 38%;
+    height: 10%;
+  }
+  .pair .icon-btn {
+    width: 29px;
+  }
+  .comparison .pair-world {
+    width: 100%;
+    min-width: 0;
+  }
+  .choose-world {
+    padding: 8px 9px;
+    gap: 3px;
+    border-radius: 6px;
+  }
+  .choose-world b {
+    font-size: 12px;
+  }
+  .choose-world span {
+    font-size: 11.5px;
+  }
+  .choose-world svg {
+    width: 13px;
+  }
+  .pair-world .to-world {
+    display: none;
+  }
+  .compare-panel {
+    top: 49%;
+  }
+  .compare-rows {
+    width: 100%;
+    padding-inline: 14px;
+  }
+  .compare-row {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12.5px;
+    gap: 8px 20px;
+    padding: 13px 0;
+  }
+  .compare-row h3 {
+    grid-column: 1/-1;
+    grid-row: 1;
+    text-align: left;
+    font: 500 11px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .compare-row div:first-of-type {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .compare-row > div + div {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .comparison .status {
+    font-size: 12px;
+  }
+  .performance {
+    top: 106px;
+    left: var(--side);
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+  .mode-detail .performance {
+    top: 57px;
+  }
+  .dialog {
+    max-height: 90dvh;
+  }
+  .dialog-body {
+    padding: 15px 17px 22px;
+  }
+  .dialog-title {
+    padding: 12px 14px 12px 18px;
+  }
+  .shade {
+    padding: 12px;
+  }
+  .dialog h2 {
+    font-size: 23px;
+  }
+  .quality button,
+  .segments button {
+    font-size: 12px;
+  }
+  .controls-table > div {
+    grid-template-columns: 118px 1fr;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .controls-table kbd {
+    font-size: 10.5px;
+  }
+  .world-row {
+    grid-template-columns: 2px minmax(100px, 37%) 1fr 14px;
+    padding: 11px 12px;
+    gap: 9px;
+    font-size: 12.5px;
+  }
+  .world-row b {
+    font-size: 12px;
+  }
+  .world-row small {
+    font-size: 10.5px;
+  }
+  .dialog .switch-row {
+    font-size: 13.5px;
+  }
+  .toast {
+    bottom: 92px;
+  }
+}
+@media (max-width: 380px) and (max-aspect-ratio: 20/19) {
+  :root {
+    --side: 12px;
+    --panel-gap: 14px;
+  }
+  .brand svg {
+    width: 57px;
+  }
+  .brand > span {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+  .find-input input,
+  .find-input input::placeholder {
+    font-size: 12px;
+  }
+  .filter-toggle span {
+    font-size: 11px;
+  }
+  .dock button {
+    font-size: 9.25px;
+    letter-spacing: -0.1px;
+  }
+  .guide-tabs button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .sheet-top h1 {
+    font-size: 27px;
+  }
+  .sheet-top .official {
+    font-size: 12px;
+  }
+  .compare-title {
+    font-size: 11px;
+  }
+  .compare-title .icon-btn {
+    width: 24px;
+  }
+  .mode-map .map-head > b {
+    display: none;
+  }
+  .map-head select {
+    width: 112px;
+  }
+  .choose-world b {
+    font-size: 10.5px;
+  }
+  .quality button,
+  .segments button {
+    font-size: 11px;
+  }
+  .controls-table > div {
+    grid-template-columns: 105px 1fr;
+  }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 20/19) {
+  :root {
+    --bar: 10px;
+    --side: 14px;
+    --panel-gap: 15px;
+    --sheet: max(310px, 48vw);
+  }
+  .brand svg {
+    width: 58px;
+  }
+  .brand > span {
+    font-size: 13px;
+  }
+  .header,
+  .foot {
+    height: 37px;
+  }
+  .finder {
+    width: 258px;
+    left: 52%;
+    top: 1px;
+  }
+  .find-bar {
+    height: 35px;
+  }
+  .find-input input {
+    font-size: 11px;
+  }
+  .find-input kbd,
+  .filter-toggle span,
+  .progress small,
+  .foot-tools .help span,
+  .scale-meter svg {
+    display: none;
+  }
+  .filter-toggle {
+    padding: 0 12px;
+    min-width: 40px;
+  }
+  .progress svg {
+    width: 28px;
+    height: 28px;
+  }
+  .progress strong,
+  .progress strong span {
+    font-size: 11px;
+  }
+  .page-tools {
+    gap: 4px;
+  }
+  .page-tools .divider {
+    height: 17px;
+  }
+  .page-tools .icon-btn {
+    width: 28px;
+  }
+  .page-tools svg {
+    max-width: 25px;
+  }
+  .finder.showing {
+    width: min(390px, 80vw);
+  }
+  .finder.showing .filter-box .scroll {
+    max-height: calc(100dvh - 138px);
+  }
+  .zoom-tools .icon-btn {
+    width: 27px;
+    height: 26px;
+  }
+  .zoom-tools svg {
+    width: 15px;
+  }
+  .dock {
+    padding: 3px;
+    gap: 0;
+  }
+  .dock button {
+    height: 34px;
+    font-size: 11.5px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .dock button svg {
+    width: 15px;
+  }
+  .dock button:nth-child(5):before {
+    height: 16px;
+    top: 9px;
+  }
+  .foot-tools {
+    gap: 5px;
+  }
+  .scale-meter b {
+    font-size: 12px;
+  }
+  .scale-meter > span {
+    font-size: 8px;
+  }
+  .help {
+    font-size: 12px;
+  }
+  .pin-label b,
+  .prime .pin-label b {
+    font-size: 11px;
+  }
+  .pin-label span,
+  .prime .pin-label span {
+    font-size: 10px;
+  }
+  .guide-content {
+    padding-top: 12px;
+  }
+  .sheet-top h1 {
+    font-size: 23px;
+    display: inline;
+  }
+  .sheet-top .official {
+    display: inline;
+    font-size: 12px;
+    margin-left: 9px;
+  }
+  .sheet-top .split-line {
+    height: 28px;
+  }
+  .sheet-top .icon-btn {
+    width: 29px;
+    height: 28px;
+  }
+  .sheet-top .icon-btn svg {
+    width: 16px;
+  }
+  .sheet-top .status {
+    font-size: 11px;
+  }
+  .guide-tabs {
+    gap: 0;
+    margin-top: 7px;
+    padding-bottom: 5px;
+  }
+  .guide-tabs button {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .back-button {
+    padding: 5px 8px;
+    min-height: 31px;
+  }
+  .focus-footer .expand span {
+    display: none;
+  }
+  .pair {
+    top: 42%;
+    height: 13%;
+  }
+  .choose-world {
+    padding: 6px 11px;
+    width: 95%;
+    height: 42px;
+  }
+  .choose-world b,
+  .choose-world span {
+    font-size: 11px;
+  }
+  .pair-world {
+    max-width: 280px;
+  }
+  .compare-row {
+    padding: 10px 2px;
+  }
+  .compare-title {
+    height: 32px;
+  }
+  .compare-panel {
+    top: 56.5%;
+  }
+  .active-query,
+  .map-head {
+    top: 54px;
+  }
+  .route-board {
+    top: 106px;
+    max-height: calc(100dvh - 175px);
+  }
+}
+@media (max-width: 690px) and (min-aspect-ratio: 20/19) {
+  :root {
+    --side: 10px;
+    --sheet: 49vw;
+  }
+  .brand > span,
+  .foot-tools .icon-btn,
+  .scale-meter {
+    display: none;
+  }
+  .foot-tools {
+    margin-left: auto;
+  }
+  .dock {
+    left: 48%;
+  }
+  .dock button {
+    font-size: 10px;
+    padding: 0 7px;
+  }
+  .header .progress svg,
+  .page-tools .divider {
+    display: none;
+  }
+  .finder {
+    width: 235px;
+  }
+  .find-input input {
+    font-size: 10px;
+  }
+  .guide-tabs button {
+    font-size: 10.5px;
+  }
+  .guide-content .lead,
+  .guide-content p,
+  .tag {
+    font-size: 12px;
+  }
+  .guide-tabs {
+    margin: 7px -6px 0;
+  }
+}

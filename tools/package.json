@@ -1,0 +1,12 @@
+{
+  "name": "tools-multiverse",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "basisu": "1.16.3",
+    "ktx-parse": "^1.0.1",
+    "playwright-core": "^1.57.0",
+    "prettier": "3.7.4",
+    "sharp": "^0.34.5"
+  }
+}
