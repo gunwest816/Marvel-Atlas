@@ -13,7 +13,8 @@ import {
 } from '../atlas'
 import { WorldRow, IconBtn, useAtlas } from './common'
 import { findEntries } from '../journey'
-import { BookOpen } from 'lucide-react'
+import { findTopics, type Topic } from '../cosmos'
+import { BookOpen, Orbit } from 'lucide-react'
 
 export type SearchMode = 'query' | 'filter' | null
 export interface SearchProps {
@@ -78,7 +79,11 @@ export function Finder({
   onChoice,
 }: SearchProps) {
   const count = useCount(filters)
-  const { journey } = useAtlas()
+  const { journey, study } = useAtlas()
+  const articles =
+    mode === 'query' && !count && inputValue.trim().length >= 2 ? findTopics(inputValue).slice(0, 5) : []
+  const total = results.length + articles.length
+  const goTopic = (t: Topic) => study({ section: t.section, id: t.id })
   const found = mode === 'query' && inputValue.trim() ? findEntries(inputValue).length : 0
   const showBook = () => {
     reset()
@@ -106,8 +111,8 @@ export function Finder({
     if (mode === 'query') input.current?.focus()
   }
   const step = (d: number) => {
-    if (!results.length) return
-    let pos = (active + results.length + d) % results.length
+    if (!total) return
+    let pos = (active + total + d) % total
     pick(pos)
     wrap.current?.querySelector('.results')?.children[pos]?.scrollIntoView({ block: 'nearest' })
   }
@@ -144,13 +149,15 @@ export function Finder({
                 e.preventDefault()
                 step(e.key === 'ArrowDown' ? 1 : -1)
               }
-              if (e.key === 'Enter' && !results.length && found) {
+              if (e.key === 'Enter' && !total && found) {
                 e.preventDefault()
                 showBook()
               }
-              if (e.key === 'Enter' && results.length) {
+              if (e.key === 'Enter' && total) {
                 e.preventDefault()
-                selectResult(results[active] || results[0])
+                if (active >= results.length && articles[active - results.length])
+                  goTopic(articles[active - results.length])
+                else selectResult(results[active] || results[0])
                 input.current?.blur()
               }
             }}
@@ -193,7 +200,7 @@ export function Finder({
         <div className="query-box dropdown">
           <div className="search-caption">
             <span>
-              {inputValue || count ? 'Найдено' : 'Все реальности'} · {results.length}
+              {inputValue || count ? 'Найдено' : 'Все реальности'} · {total}
             </span>
             <button
               type="button"
@@ -213,7 +220,7 @@ export function Finder({
             </button>
           )}
           <div className="scroll results" role="list">
-            {!results.length && (
+            {!total && (
               <div className="empty">
                 <b>{found ? 'Среди Земель совпадений нет' : 'Совпадений нет'}</b>
                 <p>Попробуйте другой номер, имя или название.</p>
@@ -230,6 +237,22 @@ export function Finder({
                 onClick={() => selectResult(results[i])}
                 selected={i === active}
               />
+            ))}
+            {articles.map((t, i) => (
+              <button
+                key={t.id}
+                className={'cosmic-hit' + (active === results.length + i ? ' mark' : '')}
+                onClick={() => goTopic(t)}
+              >
+                <Orbit size={18} color={t.tint} />
+                <span>
+                  <b>{t.title}</b>
+                  <small>
+                    {t.section === 'entities' ? 'Сущности и силы' : 'Космология'} · {t.scope}
+                  </small>
+                </span>
+                <ArrowRight size={15} />
+              </button>
             ))}
           </div>
         </div>

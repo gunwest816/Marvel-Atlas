@@ -1,0 +1,473 @@
+.sim-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.sim-head,
+.sim-playback,
+.sim-rate,
+.sim-rate button,
+.sim-play,
+.sim-views,
+.sim-views button,
+.sim-tags,
+.sim-tags span,
+.sim-ground-label,
+.sim-worlds,
+.sim-world,
+.sim-more,
+.sim-notes a,
+.sim-eyebrow,
+.sim-links button {
+  display: flex;
+  align-items: center;
+}
+.sim-head {
+  justify-content: space-between;
+  gap: 10px;
+  padding: clamp(2px, 1vh, 17px) 0 0;
+  position: relative;
+  z-index: 2;
+}
+.countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-shadow: 0 2px 12px #020510;
+}
+.countdown small,
+.sim-eyebrow {
+  font: 500 clamp(10px, 0.81vw, 13px)/1.23 var(--mono);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.096em;
+}
+.countdown time {
+  font: 500 clamp(26px, 2.37vw, 43px)/1.08 var(--mono);
+  color: #f5ece4;
+  letter-spacing: -0.045em;
+}
+.sim-views,
+.sim-rate,
+.sim-transport {
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #07111ed9;
+  border-radius: 9px;
+  backdrop-filter: blur(10px);
+  gap: 2px;
+}
+.sim-views button,
+.sim-rate button {
+  padding: 0 13px;
+  font-size: 13px;
+  gap: 7px;
+  color: #b7c8db;
+  justify-content: center;
+  height: 36px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.sim-views button:hover,
+.sim-rate button:hover {
+  background: #a7d4ff12;
+  color: #fff;
+}
+.sim-views button[aria-pressed='true'],
+.sim-rate button[aria-pressed='true'] {
+  background: #a3bfe124;
+  color: #e9f4ff;
+}
+.sim-panel {
+  overflow: auto;
+  padding: clamp(18px, 1.95vw, 37px);
+  display: block;
+}
+.sim-eyebrow {
+  gap: 9px;
+  margin: 0 0 11px;
+}
+.sim-eyebrow i,
+.sim-tags i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--tint, var(--accent));
+  border-radius: 50%;
+  box-shadow: 0 0 13px var(--tint, var(--accent));
+}
+.sim-panel h1 {
+  margin: 0 0 23px;
+}
+.sim-worlds {
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  width: 100%;
+}
+.sim-world {
+  position: relative;
+  gap: 13px;
+  background: #849abd0d;
+  border: 1px solid var(--line);
+  padding: 11px 14px;
+  width: 100%;
+  border-radius: 7px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.sim-world:hover,
+.sim-ending select:hover {
+  border-color: #95c1e971;
+}
+.sim-world:focus-within {
+  outline: 2px solid var(--blue);
+}
+.sim-world > span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: color-mix(in srgb, var(--tint) 9%, transparent);
+  color: var(--tint);
+  border-radius: 50%;
+  font: 500 14px var(--mono);
+  border: 1px solid color-mix(in srgb, var(--tint) 46%, transparent);
+}
+.sim-world div {
+  flex: 1;
+  min-width: 0;
+}
+.sim-world b {
+  font-weight: 540;
+  font-size: 1.035em;
+  color: #edf6ff;
+}
+.sim-world small {
+  display: block;
+  font-size: 0.84em;
+  color: #adc0d6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sim-world select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.sim-world select,
+.sim-ending select {
+  color-scheme: dark;
+}
+.sim-world option,
+.sim-ending option {
+  background: #0b1522;
+  color: #e1e9f4;
+}
+.sim-world option:disabled {
+  color: #789;
+}
+.sim-worlds .sim-swap {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  color: #b8d9fa;
+  background: #101c2d;
+  border: 1px solid #38526e;
+  border-radius: 50%;
+}
+.sim-swap svg {
+  transform: rotate(90deg);
+}
+.sim-worlds .sim-swap:hover {
+  background: #1c3855;
+}
+.sim-ending {
+  display: block;
+}
+.sim-ending > span {
+  display: block;
+  margin: 1.8em 0 0.76em;
+}
+.sim-ending div {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sim-ending svg {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+}
+.sim-ending select {
+  appearance: none;
+  background: #819fbe0f;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 0.98em;
+  color: #eff4fb;
+  width: 100%;
+  padding: 11px 37px 11px 14px;
+  text-overflow: ellipsis;
+}
+.sim-story {
+  margin: 24px 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.sim-story h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 9px;
+  font-size: 1.17em;
+  line-height: 1.4;
+  font-weight: 580;
+  color: #ecf4fb;
+}
+.sim-story h2 span {
+  font: 500 0.8em var(--mono);
+  color: var(--accent);
+}
+.sim-story p,
+.sim-notes p {
+  font-size: 1em;
+  color: inherit;
+  margin: 0;
+  line-height: inherit;
+}
+.sim-explanation,
+.sim-notes {
+  font-size: 0.875em;
+  color: #9fb5cc;
+  line-height: 1.57;
+}
+.sim-more,
+.sim-notes a,
+.sim-links button {
+  color: #acceec;
+  font-size: 0.94em;
+  gap: 9px;
+  font-weight: 490;
+  padding: 10px 0;
+}
+.sim-more {
+  margin-top: 2px;
+  color: #c7d9ea;
+}
+.sim-more[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.sim-notes p {
+  margin: 5px 0 10px;
+}
+.sim-notes a {
+  padding: 5px 0;
+}
+.sim-links {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 7px;
+}
+.sim-links button {
+  width: 100%;
+}
+.sim-links svg:last-child {
+  margin-left: auto;
+}
+.sim-stage .study-camera {
+  bottom: 8px;
+}
+.sim-tags {
+  position: absolute;
+  bottom: 11%;
+  left: 12%;
+  right: 12%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.sim-tags span,
+.sim-ground-label {
+  gap: 9px;
+  background: #07111e88;
+  color: #edf6ff;
+  padding: 6px 10px;
+  font: 500 clamp(11px, 0.87vw, 14px) var(--mono);
+  border-radius: 4px;
+  letter-spacing: 0.016em;
+  text-shadow: 0 1px 4px black;
+}
+.sim-ground-label {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  font-family: Onest, Arial, sans-serif;
+  pointer-events: none;
+}
+.sim-transport {
+  z-index: 3;
+  display: block;
+  padding: 18px clamp(16px, 1.6vw, 30px);
+  background: #050e1bed;
+  position: relative;
+  backdrop-filter: blur(14px);
+}
+.sim-track {
+  position: relative;
+  margin: 0 7px;
+}
+.sim-track input {
+  display: block;
+  appearance: none;
+  padding: 0;
+  height: 22px;
+  outline-offset: 2px;
+  width: 100%;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.sim-track input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, #f3ac87 var(--played), #94b0cf4f var(--played));
+  border-radius: 3px;
+}
+.sim-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  background: #ffbc92;
+  border: 2px solid #ffe8db;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #fb883d99;
+}
+.sim-track input::-moz-range-track {
+  height: 3px;
+  background: #94b0cf4f;
+}
+.sim-track input::-moz-range-progress {
+  background: #f3ac87;
+}
+.sim-track input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #ffbc92;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+.sim-markers {
+  position: relative;
+  display: flex;
+  height: 23px;
+  align-items: start;
+  justify-content: space-between;
+}
+.sim-markers button {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: clamp(11px, 0.87vw, 14px);
+  font-weight: 450;
+  color: #b3c4d7;
+  white-space: nowrap;
+  height: 22px;
+}
+.sim-markers button:first-child {
+  left: 0;
+  transform: none;
+}
+.sim-markers button:nth-child(2) {
+  left: 25%;
+}
+.sim-markers button:nth-child(3) {
+  left: 50%;
+}
+.sim-markers button:nth-child(4) {
+  left: 75%;
+}
+.sim-markers button:nth-child(5) {
+  right: 0;
+  transform: none;
+}
+.sim-markers button:not(:first-child):not(:last-child):after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 7px;
+  left: 50%;
+  margin-left: -1px;
+  top: 30px;
+  background: #8797ad;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.sim-markers button:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+.sim-markers button b {
+  display: none;
+}
+.sim-playback {
+  gap: 12px;
+  margin-top: 9px;
+}
+.sim-play {
+  font-size: 14px;
+  justify-content: center;
+  gap: 10px;
+  background: #e7eff7;
+  min-width: 144px;
+  padding: 0 19px;
+  height: 39px;
+  border-radius: 6px;
+  color: #07121b;
+  font-weight: 600;
+}
+.sim-play:hover {
+  color: #0a1421;
+  background: #fff;
+}
+.sim-rate {
+  margin-left: auto;
+  padding: 2px;
+  gap: 0;
+}
+.sim-rate button {
+  height: 30px;
+  min-width: 39px;
+  padding-inline: 9px;
+  font: 500 12px var(--mono);
+}
+.flat-space {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.flat-space span {
+  position: absolute;
+  transform: translateX(-50%);
+  border: 1px solid var(--planet);
+  border-radius: 50%;
+  width: 24%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--planet);
+  box-shadow: 0 0 30px #77bbff33 inset;
+  font-size: clamp(9px, 1.04vw, 14px);
+}
+.flat-space small {
+  position: absolute;
+  bottom: 4%;
+  font-size: 12px;
+  color: var(--faint);
+}

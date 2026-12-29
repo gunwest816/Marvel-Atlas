@@ -5,6 +5,9 @@ import { Library } from './resources'
 import { Planet, GeometryPool } from './planet'
 import { Environment, Paths } from './environment'
 import { Film } from './film'
+import { Transit } from './transit'
+import { Study } from './study'
+import type { StudyModel } from './lens'
 import { layout, HOME, FOV, mobile, distanceForRadius } from './layout'
 type Press = { x: number; y: number; pan: boolean; distance: number; body?: Planet; stamp: number }
 
@@ -20,6 +23,24 @@ export class Universe {
   private env?: Environment
   private paths = new Paths()
   private film = new Film()
+  private transit = new Transit()
+  private jumpFrom = ''
+  private study?: Study
+  private stableSince = 0
+  private lastPreview = ''
+  display(model: StudyModel | null) {
+    if (!this.env || this.disposed || this.study?.model === model) return
+    this.study?.dispose()
+    this.study = undefined
+    this.lastPreview = ''
+    if (model) {
+      this.nav.finish()
+      this.nav.stop()
+      this.touches.clear()
+      this.canvas.classList.remove('dragging', 'planet-hover')
+      this.study = new Study(model, this.bodies, this.lib, this.pool, this.env)
+    } else this.scene.add(this.env.root)
+  }
   private hull = new T.Frustum()
   private pointer = new T.Vector2(-500, -500)
   private touches = new Map<number, Press>()
@@ -165,7 +186,14 @@ export class Universe {
     const s = this.current
     this.filters = s.matches ? new Set(s.matches) : null
     this.nav.reduced = s.settings.reduced
+    this.nav.flightStyle = s.settings.flight
+    const from = this.nav.target
+    if (this.nav.reduced || !this.nav.flightStyle) this.nav.finish()
     this.nav.set(s.mode, s.target ? this.planets.get(s.target) : undefined, s.immersive, s.reading)
+    if (from && this.nav.target && from !== this.nav.target && this.nav.jumping) {
+      this.jumpFrom = from.id
+      this.transit.set(from.look.tint, this.nav.target.look.tint)
+    }
     this.refreshLines()
   }
   private refreshLines() {
@@ -211,13 +239,39 @@ export class Universe {
   private run = () => {
     this.loop = requestAnimationFrame(this.run)
     const now = performance.now()
-    if (document.hidden || this.current.bookOpen) {
+    if (document.hidden || this.current.bookOpen || this.study?.model.paused) {
       this.samples = 0
       this.recorded = 0
       this.last = now
       return
     }
     const dt = Math.min(0.108, (now - this.last) / 1000)
+    // A paused timeline is a still shot. Continue presenting it at a low
+    // cadence so textures can finish loading, and wake on any interaction.
+    if (this.study && !this.study.model.chart) {
+      const m = this.study.model
+      const preview = [
+        m.progress,
+        m.outcome,
+        m.pair[0],
+        m.pair[1],
+        m.vantage,
+        m.yaw,
+        m.pitch,
+        m.zoom,
+        m.viewport.width,
+        m.viewport.height,
+        this.current.settings.quality,
+      ].join('|')
+      if (preview !== this.lastPreview) {
+        this.lastPreview = preview
+        this.stableSince = now
+      } else if (now - this.stableSince > 700 && !this.current.settings.fps) {
+        if (dt < 0.1) return
+        this.samples = 0
+        this.recorded = 0
+      }
+    }
     if (
       this.current.settings.reduced &&
       !this.nav.animated &&
@@ -253,6 +307,13 @@ export class Universe {
       detail = state.mode === 'detail'
     this.runtime += dt
     if (!settings.reduced) this.elapsed += dt
+    if (this.study) {
+      this.lib.tick(now)
+      this.study.update(dt, this.width, this.height, this.ratio, settings)
+      this.film.draw(this.gl, this.study.scene, this.study.camera, settings.quality >= 2 && this.useFilm)
+      this.measure(now)
+      return
+    }
     rig.update(dt)
     if (this.scan < 0 && detail && rig.progress > 0.74) this.scan = 0.00001
     if (this.scan > 0) this.scan += dt
@@ -265,11 +326,13 @@ export class Universe {
     this.hull.setFromProjectionMatrix(tmp.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse))
     this.env!.update(c, this.elapsed, this.ratio, settings.dust, settings.quality, rig.focus)
     this.lib.tick(now)
+    const oldWorld = rig.jumping && rig.progress < 0.33
     for (const p of this.planets.values()) {
       const index = state.pair.indexOf(p.id)
       this.compare(p, index, this.compareBlend)
       const sc = p.project(c, this.hull, this.width, this.height)
-      const focused = (detail && state.target === p.id) || (compare && index >= 0)
+      const focused =
+        (detail && (oldWorld ? p.id === this.jumpFrom : state.target === p.id)) || (compare && index >= 0)
       const light = !this.filters || this.filters.has(p.id) || focused
       const fade = focused ? 0 : rig.focus
       const obscure =
@@ -309,7 +372,12 @@ export class Universe {
       this.canvas.classList.toggle('planet-hover', !!over)
     }
     this.film.draw(this.gl, this.scene, c, settings.quality >= 2 && this.useFilm)
+    if (rig.jumping) this.transit.draw(this.gl, rig.progress, rig.pose.x, rig.pose.y)
     this.hooks.frame(this.frame, rig.progress, rig.scale)
+    this.measure(now)
+  }
+  private measure(now: number) {
+    const settings = this.current.settings
     if (this.game) {
       this.samples++
       if (!this.recorded) this.recorded = now
@@ -479,11 +547,13 @@ export class Universe {
     this.disposed = true
     cancelAnimationFrame(this.loop)
     this.interrupt.abort()
+    this.study?.dispose()
     this.planets.forEach((p) => p.dispose())
     this.paths.dispose()
     this.pool.dispose()
     this.lib.dispose()
     this.env?.dispose()
+    this.transit.dispose()
     this.film.dispose()
     this.gl.dispose()
   }

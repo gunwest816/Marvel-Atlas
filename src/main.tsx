@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
+  ChevronsRight,
   BookOpen,
   GitCompareArrows,
   Keyboard,
@@ -18,6 +19,9 @@ import {
   Shuffle,
   X,
 } from 'lucide-react'
+import { Observatory } from './ui/observatory'
+import type { Lens } from './scene/lens'
+import { Eclipse, Telescope } from 'lucide-react'
 import { Universe } from './scene/universe'
 import { defaults, type SceneState, type Mode, type Settings as Preferences } from './scene/contracts'
 import { Context, Progress, Brand, IconBtn, type Actions, WorldRow } from './ui/common'
@@ -28,6 +32,7 @@ import { Guide, type GuideState } from './ui/guide'
 import {
   bodies,
   clean,
+  code,
   connections,
   find,
   index,
@@ -45,6 +50,8 @@ import './ui/responsive.css'
 import { useJourney } from './journey'
 import { Reader } from './ui/reader'
 import './ui/reader.css'
+import './ui/extended.css'
+import './ui/study-responsive.css'
 document.documentElement.style.setProperty(
   '--nebula',
   'url("' + (window.__atlas?.['nebula.webp'] || new URL('./space/nebula.webp', document.baseURI).href) + '")',
@@ -114,13 +121,23 @@ function App() {
     const saved = safeData<Partial<Preferences>>('settings', {})
     const current = { ...resetPrefs }
     for (const k of Object.keys(current) as Array<keyof Preferences>) {
-      if (k !== 'quality' && typeof saved?.[k] === 'boolean') current[k] = saved[k]!
+      if (k !== 'quality' && k !== 'flight' && typeof saved?.[k] === 'boolean') current[k] = saved[k]!
     }
     if ([0, 1, 2, 3].includes(saved?.quality ?? -1)) current.quality = saved.quality!
+    if ([0, 1, 2].includes(saved?.flight ?? -1)) current.flight = saved.flight!
     return current
   })
+  const [jump, setJump] = useState<[string, string] | null>(null)
+  const routeProgress = useRef<HTMLDivElement>(null)
+  const flying = useRef(false)
+  function skipJump() {
+    scene.current?.nav.finish()
+    flying.current = false
+    setJump(null)
+  }
   const [seen, visit] = useState<string[]>(() => restore('visited')),
     [stars, star] = useState<string[]>(() => restore('favorites'))
+  const [lab, setLab] = useState<Lens | null>(null)
   const [panel, setPanel] = useState<GuideState | null>(null)
   const [near, inspect] = useState(false),
     [reading, setReading] = useState(false)
@@ -179,9 +196,14 @@ function App() {
   }
   const open = (id: string, tab = 0, item?: Variant) => {
     if (!index[id]) return
+    setLab(null)
     if (!inFocus) setReading(false)
     if (!inFocus) remember(mode)
     clearFloating()
+    if (panel && panel.id !== id && prefs.flight === 2 && !prefs.reduced && !error && scene.current) {
+      flying.current = true
+      setJump([panel.id, id])
+    }
     setPanel({ id, tab, item })
     inspect(false)
     setMode('detail')
@@ -222,7 +244,13 @@ function App() {
     open(id)
   })
   const bookOpen = !!journey.target
+  const study = (lens: Lens) => {
+    clearFloating()
+    if (findMode) reset()
+    setLab(lens)
+  }
   const actions: Actions = {
+    study,
     journey,
     renderCover: (id, element) => scene.current?.drawCover(id, element),
     mergeJournal: ({ visited, favorites, route }) => {
@@ -288,7 +316,7 @@ function App() {
       edges: drawn,
       immersive: near,
       reading: reading && mode === 'detail',
-      pauseControls: !!modal || !!findMode || bookOpen,
+      pauseControls: !!modal || !!findMode || bookOpen || !!lab || !!jump,
       bookOpen,
     }),
     [
@@ -304,6 +332,8 @@ function App() {
       reading,
       modal,
       bookOpen,
+      lab,
+      jump,
       findMode,
       inFocus,
       highlight,
@@ -336,6 +366,8 @@ function App() {
     const el = canvas.current!
     const notice = () => {
       if (alive) {
+        flying.current = false
+        setJump(null)
         fail('Видеодрайвер остановил WebGL. Перезагрузите страницу для повторной попытки.')
         done(true)
       }
@@ -351,6 +383,12 @@ function App() {
         select: (id) => chooseRef.current(id),
         hover: (id) => layer.hover(id),
         frame: (points, p, z) => {
+          if (flying.current) {
+            if (!view.nav.jumping) {
+              flying.current = false
+              setJump(null)
+            } else if (routeProgress.current) routeProgress.current.style.setProperty('--travel', String(p))
+          }
           layer.update(points, p, stateRef.current)
           if (scale.current) {
             const t = z.toFixed(2).replace('.', ',') + '×'
@@ -448,6 +486,14 @@ function App() {
   useEffect(() => {
     const listen = (e: KeyboardEvent) => {
       if (bookOpen || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return
+      if (lab && !modal) return
+      if (jump) {
+        if (e.code === 'Space' || e.key === 'Escape') {
+          e.preventDefault()
+          skipJump()
+        }
+        return
+      }
       const typing = (e.target as HTMLElement)?.matches?.('input,textarea,select')
       if (!ready) {
         if (e.key === 'Escape' || e.code === 'Space') skip(true)
@@ -468,7 +514,22 @@ function App() {
         else if (compactQuery) reset()
         else home()
       } else if (!typing && !e.repeat) {
-        if (e.code === 'KeyR' && !modal) {
+        if (!modal && ['KeyC', 'KeyI'].includes(e.code)) {
+          e.preventDefault()
+          study(
+            e.code === 'KeyC'
+              ? { section: 'cosmos' }
+              : {
+                  section: 'incursion',
+                  pair:
+                    mode === 'compare'
+                      ? pair
+                      : panel
+                        ? [panel.id, panel.id === '616' ? '1610' : '616']
+                        : undefined,
+                },
+          )
+        } else if (e.code === 'KeyR' && !modal) {
           e.preventDefault()
           journey.open(
             mode === 'detail' && panel ? (journey.returning ? { restore: true } : { world: panel.id }) : {},
@@ -508,13 +569,27 @@ function App() {
     { label: 'Обзор', icon: Orbit, fn: home, on: mode === 'explore' },
     {
       label: 'Карта связей',
+      short: 'Связи',
       icon: Network,
       fn: () => (mode === 'map' ? exit() : navigate('map')),
       on: mode === 'map',
     },
-    { label: 'Сравнение', icon: GitCompareArrows, fn: () => compare(), on: false },
+    { label: 'Сравнение', short: 'Сравнить', icon: GitCompareArrows, fn: () => compare(), on: false },
+    {
+      label: 'Космология',
+      short: 'Космос',
+      icon: Telescope,
+      fn: () => study({ section: 'cosmos' }),
+      on: false,
+    },
+    {
+      label: 'Вторжение',
+      short: 'Вторжение',
+      icon: Eclipse,
+      fn: () => study({ section: 'incursion' }),
+      on: false,
+    },
     { label: 'Маршрут', icon: BookOpen, fn: () => journey.open(), on: false },
-    { label: 'Случайная', icon: Shuffle, fn: randomWorld, on: false },
   ]
   return (
     <Context.Provider value={actions}>
@@ -524,6 +599,8 @@ function App() {
           mode +
           (ready ? ' ready' : '') +
           (near ? ' immersive' : '') +
+          (jump ? ' jumping' : '') +
+          (lab ? ' in-study' : '') +
           (reading ? ' reading' : '') +
           (prefs.reduced ? ' reduced' : '') +
           (findMode ? ' finding' : '') +
@@ -532,6 +609,18 @@ function App() {
       >
         <canvas className="sky" ref={canvas} aria-label="Мультивселенная Marvel в 3D" />
         <div className="vignette" />
+        {jump && !error && (
+          <div className="jump-hud" ref={routeProgress}>
+            <div role="status">
+              <b>{code(jump[0])}</b>
+              <i />
+              <b>{code(jump[1])}</b>
+            </div>
+            <button autoFocus onClick={skipJump}>
+              Пропустить <ChevronsRight size={17} />
+            </button>
+          </div>
+        )}
         <div className="pin-layer" ref={elements} />
         {error && (
           <div className="fallback scroll">
@@ -543,7 +632,7 @@ function App() {
           </div>
         )}
         {ready ? (
-          <div className="interface">
+          <div className="interface" inert={!!jump && !error}>
             <header className="header">
               <button
                 type="button"
@@ -678,17 +767,23 @@ function App() {
                       type="button"
                       key={b.label}
                       className={b.label === 'Маршрут' ? 'route-button' : undefined}
-                      aria-label={b.label === 'Случайная' ? 'Случайная вселенная' : b.label}
-                      title={b.label === 'Случайная' ? 'Случайная неизученная Земля' : b.label}
+                      aria-label={b.label}
+                      title={b.label}
                       onClick={b.fn}
                       aria-pressed={b.on}
                     >
                       <b.icon size={19} strokeWidth={1.65} />
-                      <span>{b.label}</span>
+                      <span className="nav-wide">{b.label}</span>
+                      <span className="nav-short" aria-hidden="true">
+                        {b.short || b.label}
+                      </span>
                     </button>
                   ))}
                 </nav>
                 <div className="foot-tools">
+                  <IconBtn label="Случайная вселенная" onClick={randomWorld} extra="shuffle">
+                    <Shuffle size={18} />
+                  </IconBtn>
                   <button className="help" onClick={() => show('controls')} aria-label="Управление">
                     <Keyboard size={18} />
                     <span>Управление</span>
@@ -703,6 +798,15 @@ function App() {
                   )}
                 </div>
               </footer>
+            )}
+            {lab && (
+              <Observatory
+                initial={lab}
+                engine={error ? null : scene.current}
+                onLeave={() => setLab(null)}
+                paused={bookOpen || !!modal}
+                preferences={() => show('settings')}
+              />
             )}
             <span className="performance" ref={stats} hidden={!prefs.fps} />
             {toast && (

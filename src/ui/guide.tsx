@@ -10,6 +10,9 @@ import {
   Clapperboard,
   Clock3,
   Gamepad2,
+  Telescope,
+  Eclipse,
+  Navigation,
   GitCompareArrows,
   Maximize2,
   Minimize2,
@@ -35,6 +38,7 @@ import {
   teamNames,
   teamsOf,
   variantWorlds,
+  worlds,
   type World,
   type Variant,
   type Edge,
@@ -533,7 +537,7 @@ function Route({ e, id, nav }: { e: Edge; id: string; nav: Nav }) {
   )
 }
 function Content({ w, tab, nav, choose }: { w: World; tab: number; nav: Nav; choose: (n: number) => void }) {
-  const { prefs, settings, map } = useAtlas(),
+  const { prefs, settings, map, study } = useAtlas(),
     id = w.id
   if (tab === 1)
     return (
@@ -744,6 +748,39 @@ function Content({ w, tab, nav, choose }: { w: World; tab: number; nav: Nav; cho
           <p>{w.note}</p>
         </section>
       )}
+      <section className="world-studies">
+        <h3>Место в мультивселенной</h3>
+        <button
+          onClick={() =>
+            study({
+              section: 'cosmos',
+              id:
+                (
+                  {
+                    '616': 'universe',
+                    '1610': 'incursions',
+                    '811': 'timeline',
+                    a1610: 'web',
+                    '65': 'web',
+                    a65: 'web',
+                    a928: 'web',
+                    '199999': 'timeline',
+                    '6160': 'eighth',
+                  } as Record<string, string>
+                )[id] || 'multiverse',
+            })
+          }
+        >
+          <Telescope size={17} />
+          Открыть космологию
+          <ArrowRight size={15} />
+        </button>
+        <button onClick={() => study({ section: 'incursion', pair: [id, id === '616' ? '1610' : '616'] })}>
+          <Eclipse size={17} />
+          Смоделировать вторжение
+          <ArrowRight size={15} />
+        </button>
+      </section>
       <section className="art-note">
         <h3>
           <Orbit size={15} />
@@ -799,7 +836,7 @@ export function Guide({
   reading: boolean
   onRead: (n: boolean) => void
 }) {
-  const { close, compare, journey } = useAtlas()
+  const { close, compare, journey, open } = useAtlas()
   const backToBook = () => journey.open({ restore: true })
   const { id, tab, item } = selection
   const w = index[id],
@@ -901,6 +938,28 @@ export function Guide({
             <kbd>Esc</kbd>
           </button>
         )}
+        <label className="back-button fly-target" title="Перелёт на другую Землю">
+          <Navigation size={16} />
+          <span>Перелёт</span>
+          <select
+            aria-label="Перелёт на другую Землю"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) open(e.target.value)
+            }}
+          >
+            <option disabled value="">
+              Выбрать Землю
+            </option>
+            {worlds
+              .filter((t) => t.id !== id)
+              .map((t) => (
+                <option value={t.id} key={t.id}>
+                  {label(t.id)}
+                </option>
+              ))}
+          </select>
+        </label>
         <button
           type="button"
           className="back-button expand"

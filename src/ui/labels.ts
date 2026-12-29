@@ -201,7 +201,7 @@ export class Labels {
             : important
               ? 164
               : 143
-      const hh = small ? (main ? 65 : 34) : main ? 70 : important ? 53 : 43
+      const hh = small ? (main ? 65 : p.id === '199999' ? 46 : 34) : main ? 70 : important ? 53 : 43
       if (stable) {
         const bounds = node.tag.getBoundingClientRect()
         node.sub.textContent = index[p.id].title
@@ -243,7 +243,7 @@ export class Labels {
                 : thin
                   ? 49
                   : 85
-        const top = clamp(y - (small ? 6 : 10), controlY, h - hh - (small ? 94 : thin ? 55 : 85))
+        const top = clamp(y - (small ? 6 : 10), controlY, h - hh - (small ? 124 : thin ? 55 : 85))
         const left = clamp(x - (inv ? hw : 0), small ? 14 : 23, w - hw - (small ? 13 : 28))
         const area = { x: left, y: top, w: hw, h: hh }
         const tx = left + (inv ? hw + 6 : -6),

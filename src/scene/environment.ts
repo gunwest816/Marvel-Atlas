@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { Library } from './resources'
 import { random } from './layout'
+import { integrateGas, nebulaVolume } from './nebula'
 import type { Planet } from './planet'
 import type { SceneLink } from './contracts'
 const v = new T.Vector3(),
@@ -102,6 +103,8 @@ function skybox(lib: Library) {
         time: { value: 0 },
         light: { value: 1 },
         eye: { value: new T.Vector3() },
+        densityMap: { value: nebulaVolume() },
+        density: { value: 0 },
       },
       side: T.BackSide,
       depthWrite: false,
@@ -112,6 +115,7 @@ function skybox(lib: Library) {
    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
   }`,
       fragmentShader: `
+  ${integrateGas}
   uniform sampler2D nebula,milky;
   varying vec3 dir;
   uniform float time,light;
@@ -129,6 +133,7 @@ function skybox(lib: Library) {
    vec3 stars=texture2D(milky,sphere+vec2(0.,.09)).rgb;
    vec3 gas=mist(d,1.,.927)+mist(vec3(-d.z,d.y,d.x),.45,-.66)+mist(vec3(-d.x,-d.y,-d.z),.67,-.73);
    vec3 base=vec3(.007,.016,.039)+stars*1.19+gas*vec3(.79,.765,.848);
+   base=cloudLayer(base,d,eye,time);
    gl_FragColor=vec4(base*light,1.);
   }`,
     }),
@@ -218,13 +223,17 @@ export class Environment {
       [238, -104, 154],
       [-171, -22, 90],
     ].forEach(([x, y, z], i) => {
-      const g = points(1900, 24 + i, false, true)
+      const g = points(4100, 24 + i, false, true)
       g.position.set(x, y, z)
       g.scale.setScalar(3.8 + i * 0.47)
       g.rotation.set(0.24 + i * 0.056, 0, i * 0.8 - 0.67, 'ZXY')
       this.galaxies.push(g)
       this.root.add(g)
     })
+    this.galaxies[0].position.set(-55, 31, -109)
+    this.galaxies[0].scale.setScalar(6.4)
+    this.galaxies[0].rotation.x = 0.48
+    this.galaxies[1].scale.setScalar(6.1)
     const key = new T.DirectionalLight(0xffe4ce, 3.3)
     key.position.set(-4, 3, 2)
     this.root.add(key, new T.AmbientLight(0x93a9c2, 0.41))
@@ -232,10 +241,16 @@ export class Environment {
   update(camera: T.Camera, time: number, dpr: number, dust: boolean, level: number, focus: number) {
     this.sky.position.copy(camera.position)
     this.sky.material.uniforms.eye.value.copy(camera.position)
+    this.sky.material.uniforms.density.value = level < 2 ? 0 : level === 2 ? 0.81 : 1
+    this.sky.material.uniforms.time.value = time
     this.dust.visible = dust
     const l = 1 - 0.465 * focus
     this.sky.material.uniforms.light.value = l
     this.stars.geometry.setDrawRange(0, [11900, 22200, 31000, 36000][level])
+    for (const galaxy of this.galaxies) {
+      galaxy.rotation.y = time * 0.009
+      galaxy.geometry.setDrawRange(0, level > 1 ? 4100 : 1900)
+    }
     for (const o of [this.stars, this.dust, ...this.galaxies]) {
       o.material.uniforms.ratio.value = dpr
       o.material.uniforms.time.value = time
@@ -254,6 +269,7 @@ export class Environment {
     })
   }
   dispose() {
+    this.sky.material.uniforms.densityMap.value.dispose()
     for (const m of [this.sky, this.stars, this.dust, ...this.gas, ...this.galaxies, ...this.rifts]) {
       m.geometry.dispose()
       m.material.dispose()

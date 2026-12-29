@@ -1,0 +1,374 @@
+.jumping:not(.failed) :is(.interface, .pin-layer) {
+  opacity: 0;
+  visibility: hidden;
+}
+.jump-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  padding-bottom: max(4.8vh, env(safe-area-inset-bottom));
+  background: linear-gradient(#010309aa, transparent 17%, transparent 70%, #010309eb);
+}
+.jump-hud div,
+.jump-hud button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #c1d4e6;
+}
+.jump-hud b {
+  font: 500 clamp(12px, 1.12vw, 19px) var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.jump-hud b:last-child {
+  color: #a1d5ff;
+}
+.jump-hud i {
+  width: clamp(60px, 17vw, 250px);
+  height: 2px;
+  background: #accef04a;
+}
+.jump-hud i:after {
+  display: block;
+  content: '';
+  height: 100%;
+  background: #aad9ff;
+  box-shadow: 0 0 9px #409fff;
+  transform-origin: left;
+  transform: scaleX(var(--travel, 0));
+}
+.jump-hud button {
+  padding: 9px 16px;
+  gap: 6px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #06111daa;
+}
+.jump-hud button:hover {
+  background: #173149;
+}
+.fly-target {
+  position: relative;
+  color: var(--blue);
+  overflow: hidden;
+}
+.fly-target select {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.fly-target:focus-within {
+  outline: 2px solid var(--blue);
+}
+.fly-target option {
+  color-scheme: dark;
+  background: #061324;
+  color: var(--ink);
+}
+.flight-setting {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 7px;
+}
+.flight-setting button {
+  padding: 9px 4px;
+  font-size: 13px;
+  flex: 1;
+  border-radius: 5px;
+  color: var(--pale);
+}
+.flight-setting button:is(:hover, [aria-pressed='true']) {
+  background: #4784c044;
+  color: #bce1ff;
+}
+.flight-setting button:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 1450px) {
+  .focus-footer:has(.back-book) .expand span,
+  .focus-footer:has(.back-book) kbd {
+    display: none;
+  }
+}
+@media (max-width: 1140px) {
+  .focus-footer .fly-target span,
+  .focus-footer:has(.back-book) button:first-child span {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .focus-footer .back-button kbd,
+  .focus-footer .back-button:not(.expand) span {
+    display: none;
+  }
+}
+@media (max-width: 739px) and (max-aspect-ratio: 20/19) {
+  .mode-detail:not(.immersive) .focus-footer .fly-target span {
+    display: block;
+  }
+  .mode-detail:not(.immersive) .focus-footer:has(.back-book) .fly-target span {
+    display: none;
+  }
+}
+/* New entry points inherit the atlas control bar and its keyboard focus. */
+.atlas.in-study .interface > :not(.observatory, .shade, .performance, .toast),
+.atlas.in-study > .pin-layer,
+.atlas.in-study > .fallback {
+  display: none;
+}
+.atlas.in-study .performance {
+  z-index: 22;
+}
+.atlas.in-study .sky {
+  pointer-events: none;
+}
+.atlas.in-study .shade {
+  z-index: 30;
+}
+.dock button .nav-short {
+  display: none;
+}
+.dock button:nth-child(5) {
+  margin-left: 0;
+}
+.dock button:nth-child(5):before {
+  display: none;
+}
+.dock button:nth-child(4) svg {
+  color: #b2c0ff;
+}
+.dock button:nth-child(5) svg {
+  color: #ffa684;
+}
+.foot-tools .shuffle {
+  display: flex;
+  color: #f4be78;
+}
+.fly-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  border-radius: 7px;
+}
+.compare-collision,
+.world-studies button,
+.cosmic-hit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.compare-collision {
+  padding: 7px 10px;
+  background: #fca77513;
+  color: #ffc79c;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.compare-collision:hover {
+  background: #fca7752b;
+}
+.world-studies button,
+.cosmic-hit {
+  width: 100%;
+  padding: 13px;
+  border-radius: 5px;
+  text-align: left;
+  font-size: 14px;
+}
+.world-studies button {
+  color: #a4d2f5;
+  border: 1px solid var(--line);
+  margin-top: 8px;
+}
+.world-studies button + button {
+  color: #f2c4a7;
+}
+.world-studies button:hover,
+.cosmic-hit:hover,
+.cosmic-hit.mark {
+  background: #7fb0e31c;
+}
+.world-studies button svg:last-child,
+.cosmic-hit svg:last-child {
+  margin-left: auto;
+}
+.cosmic-hit small,
+.cosmic-hit b {
+  display: block;
+}
+.cosmic-hit small {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 3px;
+}
+.cosmic-hit b {
+  font-size: 14px;
+  font-weight: 540;
+}
+@media (min-width: 740px), (min-aspect-ratio: 20/19) {
+  .dock button {
+    padding-inline: clamp(10px, 1.2vw, 25px);
+    gap: 8px;
+  }
+  .foot-tools {
+    gap: 10px;
+  }
+}
+@media (max-width: 1330px) {
+  .foot-tools .help span {
+    display: none;
+  }
+}
+@media (max-width: 1090px) and (min-width: 740px), (max-width: 1090px) and (min-aspect-ratio: 20/19) {
+  .dock button {
+    padding-inline: 10px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .foot-tools {
+    gap: 5px;
+  }
+  .scale-meter svg {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  .dock button .nav-short {
+    display: block;
+  }
+  .dock button .nav-wide {
+    display: none;
+  }
+}
+@media (max-width: 900px) and (min-width: 740px), (max-width: 900px) and (min-aspect-ratio: 20/19) {
+  .foot-tools .icon-btn:not(.shuffle) {
+    display: none;
+  }
+  .dock button {
+    padding-inline: 7px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .foot-tools .help {
+    padding: 4px;
+  }
+  .scale-meter {
+    font-size: 10px;
+  }
+}
+@media (max-width: 740px) and (min-aspect-ratio: 20/19) {
+  .foot-tools {
+    position: absolute;
+    right: 0;
+    bottom: 43px;
+  }
+  .foot-tools .icon-btn.shuffle {
+    display: flex;
+  }
+  .scale-meter {
+    display: none;
+  }
+  .dock {
+    width: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: 100%;
+    justify-content: center;
+  }
+  .dock button {
+    padding-inline: clamp(3px, 1.3vw, 10px);
+    font-size: 11px;
+  }
+  .focus-footer .back-button span {
+    display: none;
+  }
+}
+@media (max-width: 610px) and (min-aspect-ratio: 20/19) {
+  .dock button {
+    flex-direction: column;
+    gap: 2px;
+    height: 39px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 739px) and (max-aspect-ratio: 20/19) {
+  .dock {
+    max-width: 550px;
+  }
+  .dock button {
+    font-size: clamp(9px, 2.55vw, 11.5px);
+    gap: 5px;
+    padding-inline: 0;
+  }
+  .dock button .nav-short {
+    letter-spacing: -0.04em;
+  }
+  .foot-tools {
+    gap: 6px;
+  }
+  .foot-tools .shuffle {
+    display: flex;
+  }
+  .compare-collision {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .compare-title > span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) and (min-aspect-ratio: 20/19), (max-width: 510px) {
+  .compare-collision > span {
+    display: none;
+  }
+}
+@media (max-width: 350px) and (max-aspect-ratio: 20/19) {
+  .dock button {
+    font-size: 8.45px;
+  }
+}
+
+.brand > span small {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  justify-content: space-between;
+  color: #a6c5e7;
+  font: 500 0.422em/1 var(--mono);
+  letter-spacing: 0.39em;
+  margin-top: 0.58em;
+}
+.brand > span small::after,
+.brand > span small::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #90bfff65;
+}
+@media (max-width: 739px) and (max-aspect-ratio: 20/19) {
+  .brand > span small {
+    font-size: 7px;
+    margin-top: 4px;
+    letter-spacing: 0.3em;
+  }
+}
+@media (max-height: 510px) {
+  .brand > span small {
+    display: none;
+  }
+}

@@ -299,6 +299,7 @@ export class Planet {
       (hovered ? 1.12 : 1) *
       (1 - fade * 0.87) *
       (1 - 0.69 * T.MathUtils.smoothstep(this.distance, 26, 142))
+    u.detail.value = quality > 0 ? T.MathUtils.smoothstep(s.r, 58, 196) : 0
     u.clock.value = time
     u.scan.value = scan
     if (this.ring.visible) {

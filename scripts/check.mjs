@@ -212,5 +212,64 @@ console.log('Маршрут', {
   workLinks: Object.values(addresses).flat().length,
 })
 
+const articles = data('cosmos')
+const keys = new Set(articles.map((a) => a.id))
+const designs = new Set([
+  'network',
+  'hourglass',
+  'shell',
+  'spiral',
+  'stream',
+  'gateway',
+  'prism',
+  'infinity',
+  'tree',
+  'balance',
+  'void',
+  'crown',
+  'twin',
+  'flare',
+  'phoenix',
+  'core',
+])
+let linksCount = 0
+valid(keys.size === articles.length, 'Повтор номера статьи')
+for (const a of articles) {
+  valid(
+    [a.title, a.alias, a.intro, a.rule, a.scope, a.episode, a.source].every(filled),
+    'Неполная статья ' + a.id,
+  )
+  valid(
+    ['entities', 'cosmos'].includes(a.section) && /^#[0-9a-f]{6}$/i.test(a.tint) && designs.has(a.form),
+    'Внешний вид ' + a.id,
+  )
+  valid(a.worlds.every((id) => ids.has(id)) && byTask[a.route], 'Земли или маршрут статьи ' + a.id)
+  const linked = Object.entries(a.links)
+  linksCount += linked.length
+  valid(
+    linked.length >= 3 &&
+      linked.length <= 6 &&
+      linked.every(([k, note]) => k !== a.id && keys.has(k) && filled(note)),
+    'Орбиты ' + a.id,
+  )
+}
+const reachable = new Set(['multiverse'])
+for (const key of reachable) {
+  const member = articles.find((a) => a.id === key)
+  if (member) Object.keys(member.links).forEach((next) => reachable.add(next))
+}
+valid(
+  articles.every((a) => reachable.has(a.id)),
+  'Нет пути от мультивселенной к ' +
+    articles
+      .filter((a) => !reachable.has(a.id))
+      .map((a) => a.id)
+      .join(', '),
+)
+console.log('Космология', {
+  topics: articles.filter((a) => a.section === 'cosmos').length,
+  entities: articles.filter((a) => a.section === 'entities').length,
+  paths: linksCount,
+})
 assert.equal(errors.length, 0, errors.join('\n'))
 console.log('Проверены разделы, досье, составы, источники, маршруты и заголовки KTX2.')

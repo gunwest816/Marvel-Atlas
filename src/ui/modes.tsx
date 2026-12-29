@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Download,
+  Eclipse,
   ChevronDown,
   Compass,
   GitCompareArrows,
@@ -77,6 +78,29 @@ function AtlasSettings({ credits }: { credits: () => void }) {
           ][prefs.quality]
         }
       </p>
+      <h3>Перелёты между Землями</h3>
+      <div className="flight-setting">
+        {['Мгновенно', 'Быстро', 'Кино'].map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            disabled={prefs.reduced}
+            aria-pressed={prefs.reduced ? i === 0 : prefs.flight === i}
+            onClick={() => settings({ flight: i })}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <p className="note">
+        {prefs.reduced
+          ? 'Мгновенный переход включён для режима уменьшенного движения.'
+          : [
+              'Камера сразу у цели.',
+              'Короткий переход без тоннеля.',
+              'Тоннель между Землями. Пропустить перелёт можно пробелом или Esc.',
+            ][prefs.flight]}
+      </p>
       <Switch label="Подписи планет" value={prefs.labels} change={(labels) => settings({ labels })} />
       <Switch label="Потоки между мирами" value={prefs.streams} change={(streams) => settings({ streams })} />
       <Switch label="Космическая пыль и разломы" value={prefs.dust} change={(dust) => settings({ dust })} />
@@ -116,7 +140,7 @@ function Controls() {
     ['Shift', 'Ускориться'],
     ['Пробел', 'Вернуться в начало'],
     ['Esc', 'Закрыть окно или вернуться к обзору'],
-    ['/', 'Найти мир, команду, героя или произведение'],
+    ['/', 'Найти мир, героя, команду, историю или тему'],
     ['?', 'Открыть подсказки'],
   ]
   return (
@@ -134,6 +158,12 @@ function Controls() {
           </div>
         ))}
       </div>
+      <h3>Космология и вторжения</h3>
+      <p>
+        Клавиша C открывает схему мироздания. Нажмите на светящуюся точку, чтобы перейти к связанной теме.
+        Клавиша I открывает модель вторжения. Чтобы выбрать пару, откройте её из сравнения. Стрелки влево и
+        вправо меняют время на полчаса. Кнопка «Перелёт» в карточке Земли позволяет выбрать следующий мир.
+      </p>
       <h3>Сенсорный экран</h3>
       <p>
         Коснитесь Земли для выбора. Поверните вид одним пальцем, перемещайте его двумя. Разведите пальцы для
@@ -148,6 +178,12 @@ function Credits() {
       <p>
         Независимый русскоязычный путеводитель по избранным историям Marvel. Названия и персонажи принадлежат
         их правообладателям. Проект не связан с Marvel или Disney.
+      </p>
+      <h3>Marvel Multiverse Extended · 2.0</h3>
+      <p>
+        Космология раскрывает отдельные трактовки из комиксов. Узлы на орбитах обозначают смысловые связи.
+        Условные виды вторжения основаны на New Avengers (2013) №1–3. Подбор любой пары Земель и варианты
+        исхода служат для наглядного разбора сюжета.
       </p>
       <h3>Как читать карту</h3>
       <p>
@@ -417,7 +453,7 @@ export function Comparison({
   pair: [string, string]
   update: (a: [string, string]) => void
 }) {
-  const { close, open } = useAtlas()
+  const { close, open, study } = useAtlas()
   const rows: [string, (id: string) => ReactNode][] = [
     ['Состояние', (id) => <Status w={index[id]} />],
     ['Формат', (id) => index[id].types.map((k) => media[k]).join(' · ')],
@@ -502,6 +538,15 @@ export function Comparison({
     <div className="comparison">
       <div className="compare-title">
         <span>Сравнение Земель</span>
+        <button
+          className="compare-collision"
+          aria-label="Смоделировать вторжение"
+          title="Смоделировать вторжение"
+          onClick={() => study({ section: 'incursion', pair })}
+        >
+          <Eclipse size={17} />
+          <span>Вторжение</span>
+        </button>
         <Close onClick={close} />
       </div>
       <div className="pair">

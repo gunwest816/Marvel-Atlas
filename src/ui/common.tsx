@@ -13,10 +13,12 @@ import {
 } from '../atlas'
 import type { Journey } from '../journey'
 import type { Journal } from '../journal'
+import type { Lens } from '../scene/lens'
 import type { Settings } from '../scene/contracts'
 
 export interface Actions {
   journey: Journey
+  study: (lens: Lens) => void
   renderCover: (id: string, canvas: HTMLCanvasElement) => void
   open: (id: string, tab?: number, item?: Variant) => void
   close: () => void
@@ -35,7 +37,7 @@ export const useAtlas = () => useContext(Context)
 
 export function Brand() {
   return (
-    <span className="brand" lang="en" aria-label="Marvel Multiverse">
+    <span className="brand" lang="en" aria-label="Marvel Multiverse Extended">
       <svg viewBox="0 0 104 42" width="104" height="42" aria-hidden="true">
         <rect width="104" height="42" fill="#e62429" />
         <g fill="white" fillRule="evenodd">
@@ -47,7 +49,9 @@ export function Brand() {
           <path d="M87 4H93.5V32H101V38H87Z" />
         </g>
       </svg>
-      <span>MULTIVERSE</span>
+      <span>
+        MULTIVERSE<small>EXTENDED</small>
+      </span>
     </span>
   )
 }

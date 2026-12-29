@@ -17,6 +17,7 @@ interface Flight {
   arc: T.Vector3
   initial: number
   final: number
+  jump: boolean
 }
 const copy = (a: Pose): Pose => ({ pos: a.pos.clone(), rot: a.rot.clone(), x: a.x, y: a.y })
 const HOME_CENTER = new T.Vector3(0, 0, HOME),
@@ -28,6 +29,8 @@ const move = new T.Vector3(),
   euler = new T.Euler(0, 0, 0, 'YXZ'),
   mat = new T.Matrix4(),
   up = new T.Vector3(0, 1, 0)
+const forward = new T.Vector3(0, 0, 1),
+  spin = new T.Quaternion()
 const ease = (t: number) => t * t * t * (10 + t * (-15 + 6 * t))
 export class Navigation {
   camera = new T.PerspectiveCamera(FOV, 1, 0.034, 1650)
@@ -47,6 +50,15 @@ export class Navigation {
   impulse = new T.Vector3()
   delta = new T.Vector2()
   reduced = false
+  flightStyle = 2
+  get jumping() {
+    return !!this.flight?.jump
+  }
+  finish() {
+    if (!this.flight) return
+    this.flight.elapsed = this.flight.seconds
+    this.update(0)
+  }
   focus = 0
   progress = 1
   planets: Planet[] = []
@@ -124,7 +136,7 @@ export class Navigation {
     rot.setFromRotationMatrix(mat)
     return { pos: end, rot, x, y }
   }
-  private glide(end: Pose, seconds: number, final: number, bend = 0) {
+  private glide(end: Pose, seconds: number, final: number, bend = 0, jump = false) {
     this.stop()
     const start = copy(this.pose)
     const length = start.pos.distanceTo(end.pos)
@@ -134,14 +146,22 @@ export class Navigation {
     this.flight = {
       start,
       end,
-      seconds: this.reduced ? 0 : seconds,
+      jump: jump && !this.reduced && this.flightStyle === 2,
+      seconds:
+        this.reduced || !this.flightStyle
+          ? 0
+          : this.flightStyle === 1
+            ? Math.min(0.52, seconds)
+            : jump
+              ? 3.6
+              : seconds,
       arc,
       elapsed: 0,
       initial: this.focus,
       final,
     }
     this.progress = 0
-    if (this.reduced) this.update(0.001)
+    if (!this.flight.seconds) this.finish()
   }
   intro() {
     if (this.reduced || this.mode !== 'explore') return
@@ -181,6 +201,7 @@ export class Navigation {
         last === target ? (adjusting ? 0.35 : 0.64) : 1.78,
         1,
         last === target ? 0 : 1,
+        !!last && last !== target,
       )
     else if (this.mode === 'compare') this.glide(home(), 0.72, 1)
     else if (was) {
@@ -278,12 +299,20 @@ export class Navigation {
       const f = this.flight
       f.elapsed += dt
       const raw = f.seconds === 0 ? 1 : Math.min(1, f.elapsed / f.seconds),
-        t = ease(raw)
+        t = f.jump ? ease(clamp((raw - 0.15) / 0.71, 0, 1)) : ease(raw)
       this.progress = raw
       this.pose.pos.lerpVectors(f.start.pos, f.end.pos, t).addScaledVector(f.arc, Math.sin(Math.PI * t))
       this.pose.rot.slerpQuaternions(f.start.rot, f.end.rot, t)
       this.pose.x = T.MathUtils.lerp(f.start.x, f.end.x, t)
       this.pose.y = T.MathUtils.lerp(f.start.y, f.end.y, t)
+      if (f.jump) {
+        // Pull back along the local camera axis before crossing the rift.
+        const retreat = 1.8 * Math.sin(Math.PI * Math.min(1, raw / 0.46)) ** 2
+        const brake = 2.4 * Math.sin(Math.PI * clamp((raw - 0.47) / 0.53, 0, 1)) ** 2
+        this.pose.pos.addScaledVector(aux.set(0, 0, 1).applyQuaternion(this.pose.rot), retreat + brake)
+        const bank = Math.sin(2 * Math.PI * raw) * Math.sin(Math.PI * raw)
+        this.pose.rot.multiply(spin.setFromAxisAngle(forward, 0.32 * bank))
+      }
       this.focus = T.MathUtils.lerp(f.initial, f.final, t)
       if (raw >= 1) {
         this.pose = copy(f.end)

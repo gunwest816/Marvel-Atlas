@@ -1,0 +1,915 @@
+@media (min-width: 1840px) {
+  .topic-bar {
+    min-height: 70px;
+  }
+  .topic-bar button,
+  .topic-bar > span {
+    font-size: 15px;
+  }
+  .topic-book small {
+    font-size: 14px;
+  }
+  .topic-end {
+    padding-block: 21px;
+  }
+  .study-camera > span,
+  .sim-play,
+  .sim-views button {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1220px) {
+  .observatory {
+    --edge: 24px;
+    --column: clamp(350px, 34vw, 405px);
+    --panel-space: 22px;
+    --lower: 23px;
+    --type: 14px;
+  }
+  .study-camera > span {
+    font-size: 11.5px;
+  }
+  .study-top button {
+    gap: 7px;
+  }
+  .study-top nav button {
+    padding-inline: 15px;
+  }
+  .sim-markers button {
+    font-size: 11px;
+  }
+  .sim-play {
+    min-width: 123px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .sim-rate button {
+    min-width: 33px;
+  }
+  .sim-tags {
+    left: 7%;
+    right: 7%;
+  }
+}
+@media (max-width: 1040px) {
+  .observatory {
+    --column: clamp(330px, 37vw, 380px);
+    --edge: 18px;
+    --lower: 18px;
+    --top: 76px;
+    --panel-space: 18px;
+  }
+  .study-top nav button {
+    padding-inline: 12px;
+  }
+  .study-actions {
+    gap: 8px;
+  }
+  .study-actions .directory-trigger span {
+    display: none;
+  }
+  .sim-views button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .sim-transport {
+    padding: 12px;
+  }
+  .sim-markers button span {
+    display: none;
+  }
+  .sim-markers button b {
+    display: block;
+    font: 500 12px var(--mono);
+  }
+  .sim-playback {
+    gap: 6px;
+  }
+  .study-camera > span {
+    display: none;
+  }
+  .sim-world {
+    padding: 10px;
+  }
+  .study-nodes button span {
+    max-width: 116px;
+  }
+}
+@media (max-width: 890px), (max-height: 650px) {
+  .observatory {
+    --column: clamp(303px, 39vw, 368px);
+    --edge: 14px;
+    --top: 64px;
+    --lower: 13px;
+    --panel-space: 17px;
+    --type: 13.5px;
+  }
+  .topic-bar {
+    min-height: 43px;
+  }
+  .topic-end {
+    padding-block: 11px;
+  }
+  .topic-bar > span {
+    font-size: 10px;
+  }
+  .topic-bar button {
+    font-size: 12px;
+  }
+  .topic-body h1,
+  .sim-panel h1 {
+    font-size: 29px;
+  }
+  .study-top button {
+    height: 34px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .study-top nav button {
+    padding-inline: 8px;
+  }
+  .sim-views button svg {
+    display: none;
+  }
+  .sim-views button {
+    padding-inline: 7px;
+    height: 30px;
+    font-size: 11px;
+  }
+  .countdown time {
+    font-size: 21px;
+  }
+  .countdown small {
+    font-size: 9px;
+  }
+  .sim-playback {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .sim-play {
+    min-width: 103px;
+    font-size: 12px;
+    gap: 7px;
+    padding-inline: 9px;
+    height: 34px;
+  }
+  .sim-rate button {
+    min-width: 30px;
+    padding-inline: 6px;
+    height: 27px;
+    font-size: 11px;
+  }
+  .sim-world {
+    gap: 9px;
+  }
+  .sim-world > span {
+    width: 26px;
+    height: 26px;
+  }
+  .sim-ending > span {
+    margin-top: 13px;
+  }
+  .sim-panel h1 {
+    margin-bottom: 14px;
+  }
+  .sim-story {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .sim-tags span,
+  .sim-ground-label {
+    font-size: 10px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+  .sim-tags {
+    bottom: 15%;
+  }
+  .sim-ground-label {
+    top: 8px;
+  }
+  .study-nodes button span {
+    font-size: 11px;
+  }
+  .topic-book span {
+    font-size: 12px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 6/5) {
+  .observatory {
+    --edge: 12px;
+    --lower: 10px;
+    --top: 52px;
+    --panel-space: 15px;
+    --column: clamp(264px, 39vw, 355px);
+  }
+  .study-top nav {
+    padding: 2px;
+  }
+  .study-top button {
+    height: 30px;
+  }
+  .topic-body h1,
+  .sim-panel h1 {
+    font-size: 25px;
+  }
+  .topic-kicker {
+    font-size: 12px;
+  }
+  .topic-end {
+    padding-block: 7px;
+  }
+  .topic-book small {
+    display: none;
+  }
+  .topic-bar {
+    min-height: 35px;
+  }
+  .study-camera .icon-btn {
+    width: 27px;
+    height: 27px;
+  }
+  .study-camera > div {
+    padding: 1px;
+  }
+  .sim-transport {
+    padding: 6px;
+  }
+  .sim-head {
+    padding-top: 0;
+  }
+  .sim-tags {
+    display: none;
+  }
+  .sim-track input {
+    height: 17px;
+  }
+  .sim-markers {
+    height: 15px;
+  }
+  .sim-markers button {
+    height: 15px;
+  }
+  .sim-markers button b {
+    font-size: 10px;
+  }
+  .sim-markers button:not(:first-child):not(:last-child):after {
+    top: 20px;
+  }
+  .sim-playback {
+    margin-top: 2px;
+  }
+  .sim-playback button {
+    height: 28px;
+  }
+  .sim-rate button {
+    height: 23px;
+    min-width: 27px;
+  }
+  .sim-stage .study-camera {
+    bottom: 4px;
+  }
+  .study-nodes button span {
+    max-width: 108px;
+    font-size: 10.5px;
+    padding: 2px;
+  }
+  .topic-list {
+    max-height: 91vh;
+  }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 730px) {
+  .study-top .study-exit span,
+  .study-top nav svg,
+  .study-actions .directory-trigger span,
+  .topic-bar > span {
+    display: none;
+  }
+  .study-actions {
+    gap: 1px;
+  }
+  .study-actions .directory-trigger {
+    padding: 3px;
+  }
+  .observatory {
+    --column: clamp(221px, 40vw, 310px);
+    --edge: 9px;
+    --lower: 9px;
+    --panel-space: 12px;
+  }
+  .study-top nav button {
+    font-size: 11px;
+  }
+  .sim-views button {
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+  .sim-head {
+    gap: 3px;
+  }
+  .sim-rate button {
+    min-width: 24px;
+    font-size: 10px;
+    padding-inline: 4px;
+  }
+  .countdown time {
+    font-size: 16px;
+  }
+  .sim-views {
+    padding: 2px;
+  }
+  .sim-playback .icon-btn {
+    width: 26px;
+  }
+  .sim-play {
+    min-width: 80px;
+    padding-inline: 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .sim-play svg {
+    display: none;
+  }
+  .study-nodes button span {
+    font-size: 10px;
+    max-width: 98px;
+  }
+  .sim-ground-label {
+    font-size: 9px;
+    max-width: 80%;
+  }
+}
+@media (max-width: 820px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 4/5) {
+  .observatory {
+    --edge: 14px;
+    --top: calc(93px + env(safe-area-inset-top));
+    --lower: 0px;
+    --panel-space: 20px;
+    --type: 14.5px;
+  }
+  .study-top {
+    align-items: flex-start;
+    padding-top: calc(6px + env(safe-area-inset-top));
+    gap: 6px;
+  }
+  .study-top button {
+    font-size: 13px;
+    gap: 7px;
+    height: 34px;
+  }
+  .study-top .directory-trigger span {
+    display: block;
+  }
+  .study-top nav {
+    bottom: 0;
+    width: calc(100% - 2 * var(--edge));
+    max-width: 540px;
+    gap: 2px;
+    padding: 3px;
+  }
+  .study-top nav button {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(11px, 2.86vw, 13px);
+    padding-inline: 5px;
+    gap: 5px;
+  }
+  .study-top nav button svg {
+    width: 16px;
+  }
+  .study-actions {
+    gap: 5px;
+  }
+  .cosmos-view,
+  .simulation {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.07fr);
+    margin: 0;
+    gap: 0;
+  }
+  .cosmos-view > .study-space {
+    margin: 8px 5px 4px;
+  }
+  .topic-panel,
+  .sim-panel {
+    border-radius: 16px 16px 0 0;
+    border-inline: none;
+    border-bottom: 0;
+    position: relative;
+    z-index: 4;
+  }
+  .topic-end {
+    padding-bottom: max(13px, env(safe-area-inset-bottom));
+  }
+  .topic-book span {
+    font-size: 13.5px;
+  }
+  .topic-bar {
+    min-height: 45px;
+    gap: 3px;
+    padding-right: 54px;
+  }
+  .topic-bar button {
+    font-size: 12px;
+  }
+  .topic-bar .icon-btn {
+    width: 30px;
+  }
+  .study-handle {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    right: 9px;
+    top: 3px;
+    width: 38px;
+    height: 38px;
+    color: var(--pale);
+  }
+  .study-handle:hover {
+    background: #8bc3f022;
+    border-radius: 6px;
+  }
+  .expanded .cosmos-view {
+    grid-template-rows: 0 1fr;
+  }
+  .expanded .cosmos-view .study-space {
+    visibility: hidden;
+  }
+  .expanded .topic-panel {
+    margin-top: 7px;
+  }
+  .topic-body {
+    padding-block: 15px 24px;
+  }
+  .topic-body h1 {
+    font-size: 30px;
+  }
+  .topic-body .topic-lede {
+    margin-top: 0.98em;
+  }
+  .topic-body h3 {
+    margin-top: 1.55em;
+  }
+  .study-nodes button span {
+    font-size: clamp(11px, 2.93vw, 14px);
+    max-width: 114px;
+    padding: 3px 5px;
+  }
+  .study-camera {
+    left: 7px;
+    bottom: 3px;
+  }
+  .study-camera > div {
+    padding: 1px;
+  }
+  .study-camera .icon-btn {
+    height: 29px;
+    width: 30px;
+  }
+  .study-camera .icon-btn svg {
+    width: 14px;
+  }
+  .topic-list {
+    max-height: 90dvh;
+  }
+  .study-filter button {
+    font-size: 12px;
+    padding-inline: 4px;
+    gap: 6px;
+  }
+  .topic-query {
+    padding: 6px 11px;
+    gap: 8px;
+  }
+  .topic-list section button {
+    font-size: 14px;
+  }
+  .simulation {
+    grid-template-rows: minmax(0, 1.22fr) minmax(0, 1fr);
+  }
+  .sim-stage {
+    padding: 10px var(--edge);
+  }
+  .sim-panel {
+    padding: 18px var(--panel-space) calc(19px + env(safe-area-inset-bottom));
+  }
+  .sim-eyebrow {
+    float: right;
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 0.035em;
+  }
+  .sim-panel h1 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+  .sim-worlds {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 21px;
+  }
+  .sim-world {
+    gap: 6px;
+    padding: 9px;
+  }
+  .sim-world b {
+    font-size: 12px;
+  }
+  .sim-world small {
+    font-size: 10.5px;
+  }
+  .sim-world > span {
+    width: auto;
+    height: auto;
+    border: none;
+    background: none;
+    font-size: 11px;
+    position: absolute;
+    top: 10px;
+    left: 9px;
+  }
+  .sim-world b {
+    display: block;
+    padding-left: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sim-world > svg {
+    position: absolute;
+    right: 6px;
+    top: 9px;
+    width: 12px;
+  }
+  .sim-worlds .sim-swap {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+  }
+  .sim-swap svg {
+    transform: none;
+  }
+  .sim-ending {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 13px;
+  }
+  .sim-ending > span {
+    margin: 0;
+  }
+  .sim-ending div {
+    min-width: 0;
+    flex: 1;
+  }
+  .sim-ending select {
+    padding-block: 9px;
+    font-size: 13px;
+  }
+  .sim-tags {
+    bottom: 14%;
+    left: 3.8%;
+    right: 3.8%;
+  }
+  .sim-stage .study-camera {
+    bottom: 3px;
+    left: 0;
+  }
+  .sim-stage .study-camera .icon-btn {
+    width: 26px;
+    height: 24px;
+  }
+  .sim-transport {
+    padding: 6px 10px 8px;
+  }
+  .sim-playback {
+    margin-top: 1px;
+    gap: 8px;
+  }
+  .sim-playback > .icon-btn {
+    width: 27px;
+    height: 29px;
+  }
+  .sim-play {
+    font-size: 12px;
+    min-width: 104px;
+    padding-inline: 10px;
+  }
+  .sim-rate button {
+    font-size: 11px;
+  }
+  .sim-head {
+    padding-top: 1px;
+  }
+  .countdown {
+    gap: 4px;
+  }
+  .countdown time {
+    font-size: 22px;
+  }
+  .sim-views button {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .sim-ground-label {
+    max-width: 84%;
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .observatory {
+    --edge: 9px;
+    --panel-space: 15px;
+    --type: 13.5px;
+    --top: calc(86px + env(safe-area-inset-top));
+  }
+  .study-top nav button svg {
+    display: none;
+  }
+  .study-top nav button {
+    font-size: 11.5px;
+  }
+  .study-top .directory-trigger {
+    padding-inline: 5px;
+  }
+  .study-nodes button span {
+    font-size: 10px;
+    max-width: 103px;
+  }
+  .sim-views button {
+    font-size: 10px;
+    padding-inline: 6px;
+  }
+  .sim-panel h1 {
+    font-size: 21px;
+  }
+  .sim-eyebrow {
+    font-size: 8px;
+  }
+  .sim-playback {
+    gap: 4px;
+  }
+  .sim-play {
+    padding: 0 7px;
+    min-width: 92px;
+  }
+  .sim-rate button {
+    min-width: 26px;
+    font-size: 10px;
+  }
+  .sim-tags span {
+    font-size: 9px;
+    padding: 4px;
+  }
+  .sim-world b {
+    font-size: 11px;
+    padding-right: 10px;
+  }
+  .sim-world small {
+    font-size: 10px;
+  }
+  .sim-worlds {
+    gap: 16px;
+  }
+  .topic-bar > span {
+    font-size: 9px;
+  }
+  .topic-bar button {
+    font-size: 11px;
+  }
+}
+@media (max-height: 670px) and (max-aspect-ratio: 6/5) {
+  .simulation {
+    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .cosmos-view {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.14fr);
+  }
+  .study-nodes button span {
+    font-size: 10px;
+  }
+  .sim-tags {
+    display: none;
+  }
+  .sim-views {
+    padding: 2px;
+  }
+  .sim-views button {
+    height: 25px;
+  }
+  .sim-stage .study-camera {
+    bottom: 1px;
+  }
+  .sim-head .countdown {
+    gap: 2px;
+  }
+  .sim-playback button {
+    height: 28px;
+  }
+  .sim-playback .sim-rate button {
+    height: 22px;
+  }
+  .sim-track input {
+    height: 16px;
+  }
+  .sim-markers {
+    height: 16px;
+  }
+  .sim-markers button {
+    height: 17px;
+  }
+  .sim-markers button:not(:first-child):not(:last-child):after {
+    top: 20px;
+  }
+  .sim-transport {
+    padding: 5px 7px;
+  }
+  .sim-stage {
+    padding-block: 5px;
+  }
+  .sim-panel {
+    padding-block: 12px 24px;
+  }
+  .topic-end {
+    padding-block: 8px;
+  }
+  .topic-bar {
+    min-height: 38px;
+  }
+  .study-handle {
+    top: 0;
+  }
+}
+.study-space:not(.flat) .study-nodes:not([data-placed]) {
+  visibility: hidden;
+}
+.study-nodes button span {
+  max-width: 165px;
+}
+.sim-tags {
+  bottom: max(54px, 12%);
+}
+@media (max-width: 890px) {
+  .study-nodes button span {
+    max-width: 126px;
+  }
+  .study-camera > span {
+    display: none;
+  }
+  .sim-tags {
+    bottom: max(39px, 14%);
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) {
+  .cosmos-view .study-camera {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 1px;
+  }
+  .cosmos-view .study-camera .icon-btn {
+    height: 23px;
+    width: 25px;
+  }
+  .cosmos-view .study-nodes button span {
+    max-width: 112px;
+  }
+  .sim-stage .study-camera {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .sim-stage .study-camera .icon-btn {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (max-width: 740px) and (max-aspect-ratio: 6/5) {
+  .cosmos-view .study-camera {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 1px;
+  }
+  .cosmos-view .study-nodes button span {
+    max-width: 115px;
+  }
+}
+@media (max-width: 365px) {
+  .cosmos-view .study-camera .icon-btn {
+    width: 25px;
+    height: 23px;
+  }
+  .cosmos-view .study-nodes button span {
+    font-size: 10px;
+    max-width: 102px;
+  }
+}
+
+/* Cinema keeps the camera and scrubber accessible in either orientation. */
+.sim-views .sim-wide {
+  width: 34px;
+  flex: none;
+  padding: 0;
+}
+.sim-views .sim-wide svg {
+  display: block;
+}
+.is-wide .simulation {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.is-wide .sim-panel {
+  display: none;
+}
+.is-wide .sim-transport {
+  width: min(882px, 100%);
+  justify-self: center;
+}
+.is-wide .study-top nav button[aria-pressed='true'] {
+  background: #2f1c18bb;
+}
+.is-wide .sim-tags {
+  left: 21%;
+  right: 21%;
+}
+.scene-result {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  text-align: center;
+  color: #e6edf7;
+  text-shadow:
+    0 1px 8px #000,
+    0 1px 19px #000;
+  background: radial-gradient(ellipse 46% 32% at 50% 50%, #02091695, transparent);
+}
+.scene-result strong {
+  font: 500 clamp(22px, 2.4vw, 42px)/1.23 var(--heading);
+  text-transform: uppercase;
+}
+.scene-result span {
+  font-size: clamp(12px, 1.08vw, 16px);
+  color: #e9c9b0;
+  max-width: 85%;
+}
+@media (max-width: 900px) {
+  .sim-views .sim-wide {
+    width: 29px;
+  }
+  .is-wide .sim-tags {
+    left: 10%;
+    right: 10%;
+  }
+}
+@media (max-width: 480px) {
+  .sim-views .sim-wide {
+    width: 25px;
+  }
+  .sim-views .sim-wide svg {
+    width: 14px;
+  }
+  .sim-views button {
+    padding-inline: 6px;
+  }
+  .is-wide .sim-tags {
+    left: 4%;
+    right: 4%;
+    bottom: 22%;
+  }
+  .is-wide .sim-head {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .is-wide .countdown time {
+    font-size: 28px;
+  }
+  .is-wide .sim-views button {
+    height: 33px;
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 370px), (max-height: 410px) and (max-width: 610px) {
+  .sim-views button {
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+  .sim-views .sim-wide {
+    max-width: 22px;
+  }
+  .countdown time {
+    font-size: 17px;
+  }
+  .sim-head .countdown small {
+    font-size: 8px;
+  }
+  .sim-head {
+    gap: 4px;
+  }
+}

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 const root = 'dist'
@@ -24,6 +25,16 @@ fs.writeFileSync('public/Licenses.txt', notices)
 const space = Object.fromEntries(fs.readdirSync(root + '/space').map((n) => [n, data('space/' + n)]))
 space['Licenses.txt'] = data('Licenses.txt')
 let doc = fs.readFileSync(root + '/index.html', 'utf8')
+// Keep the static filenames compatible with the portable build and make
+// the browser pick up both new resources after a Pages deployment.
+for (const asset of ['atlas.js', 'assets/style.css']) {
+  const rev = createHash('sha256')
+    .update(fs.readFileSync(path.join(root, asset)))
+    .digest('hex')
+    .slice(0, 12)
+  doc = doc.replace('./' + asset + '"', './' + asset + '?v=' + rev + '"')
+}
+fs.writeFileSync(path.join(root, 'index.html'), doc)
 let css = fs.existsSync(root + '/assets')
   ? fs
       .readdirSync(root + '/assets')

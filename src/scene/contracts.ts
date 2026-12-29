@@ -32,6 +32,7 @@ export type SceneLink = { from: string; to: string; kind: string }
 export type Mode = 'explore' | 'map' | 'variants' | 'detail' | 'compare'
 export type Settings = {
   quality: number
+  flight: number
   reduced: boolean
   labels: boolean
   streams: boolean
@@ -41,6 +42,7 @@ export type Settings = {
 }
 export const defaults: Settings = {
   quality: 2,
+  flight: 2,
   reduced: false,
   labels: true,
   streams: true,
